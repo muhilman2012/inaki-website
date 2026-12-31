@@ -24,53 +24,83 @@
             <!-- Cards Grid: 3 Pilar Utama Administrasi Keanggotaan -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                <!-- Card 1: Visual Pratinjau KTA Digital Resmi -->
-                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col group hover:shadow-xl hover:border-blue-300 transition-all duration-300">
-                    <!-- Visual Widget: KTA Digital Card -->
-                    <div class="p-5 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[220px]">
-                        <!-- Glow Accent Background -->
-                        <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-blue-500/15 pointer-events-none blur-xl"></div>
-                        <div class="absolute -left-8 -top-8 w-24 h-24 rounded-full bg-amber-400/10 pointer-events-none blur-lg"></div>
-
-                        <!-- KTA Header -->
-                        <div class="flex items-center justify-between border-b border-white/10 pb-2.5 relative z-10">
-                            <div class="flex items-center gap-2">
-                                <img src="{{ asset('images/logo-header.png') }}" alt="Logo INAKI" class="h-6 w-auto brightness-200">
-                                <div>
-                                    <p class="text-[10px] font-extrabold text-white tracking-widest leading-none">INAKI</p>
-                                    <p class="text-[7.5px] text-blue-200/80 uppercase tracking-tight">KTA Digital Resmi</p>
-                                </div>
+                <!-- Card 1: Visual Pratinjau KTA Digital Resmi (Desain Resmi INAKI Tampak Depan & Belakang, Data Dummy) -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col group hover:shadow-xl hover:border-blue-300 transition-all duration-300" x-data="{ side: 'depan', previewModal: false }">
+                    <!-- Toggle Tampak Depan / Tampak Belakang + Perbesar -->
+                    <div class="px-4 pt-3 pb-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Desain KTA Digital Resmi</span>
+                        <div class="flex items-center gap-1.5">
+                            <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 text-[10px] font-semibold">
+                                <button type="button" @click="side = 'depan'" :class="side === 'depan' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all">
+                                    Depan
+                                </button>
+                                <button type="button" @click="side = 'belakang'" :class="side === 'belakang' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all">
+                                    Belakang
+                                </button>
                             </div>
-                            <span class="text-[8px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-xs font-mono tracking-wider">
-                                ANGGOTA RESMI
-                            </span>
-                        </div>
-
-                        <!-- KTA Body -->
-                        <div class="flex items-center gap-3.5 my-2.5 relative z-10">
-                            <div class="w-14 h-16 rounded-xl bg-slate-800/90 border-2 border-amber-400/70 overflow-hidden shrink-0 shadow-md flex flex-col items-center justify-center text-slate-400 relative">
-                                <span class="material-symbols-outlined text-[30px] text-slate-300">person</span>
-                                <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 text-[7px] text-center text-amber-300 py-0.5 font-mono font-bold">
-                                    3 x 4
-                                </div>
-                            </div>
-                            <div class="min-w-0 flex-1 space-y-0.5">
-                                <p class="font-extrabold text-xs text-white uppercase tracking-tight truncate">DR. HARIS FAOZAN, M.SI</p>
-                                <p class="text-[9.5px] font-mono text-emerald-300 font-semibold">NIP: 198203152006041003</p>
-                                <p class="text-[9px] text-blue-200 truncate">Analis Kebijakan Ahli Madya</p>
-                                <p class="text-[8px] text-slate-400 truncate">Lembaga Administrasi Negara</p>
-                            </div>
-                        </div>
-
-                        <!-- KTA Footer -->
-                        <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[8px] relative z-10 font-mono">
-                            <span class="text-slate-300">NO: <strong class="text-amber-300">KTA-INAKI-2026-0002</strong></span>
-                            <span class="inline-flex items-center gap-1 text-emerald-300 font-sans font-semibold">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                <span>QR Auth Active</span>
-                            </span>
+                            <button type="button" @click="previewModal = true" title="Perbesar KTA Depan & Belakang" aria-label="Perbesar Pratinjau KTA" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-[#0B4F6C] hover:border-[#0B4F6C]/40 flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                            </button>
                         </div>
                     </div>
+
+                    <!-- Visual Widget: Desain KTA Resmi INAKI -->
+                    <div class="p-3.5 bg-slate-100/80 flex items-center justify-center min-h-[220px]">
+                        <div x-show="side === 'depan'" @click="previewModal = true" class="w-full cursor-zoom-in">
+                            <x-kta-card
+                                side="depan"
+                                size="sm"
+                                name="BUDI SANTOSO"
+                                number="0725000001"
+                                organization="KEMENTERIAN CONTOH REPUBLIK INDONESIA"
+                                :photo-url="asset('images/keanggotaan/kta-dummy-photo.jpg')"
+                                valid-until="Jul 2028"
+                            />
+                        </div>
+                        <div x-show="side === 'belakang'" x-cloak @click="previewModal = true" class="w-full cursor-zoom-in">
+                            <x-kta-card side="belakang" size="sm" />
+                        </div>
+                    </div>
+
+                    <!-- Lightbox Modal: Pratinjau Besar Depan & Belakang Berdampingan -->
+                    <template x-teleport="body">
+                        <div x-show="previewModal"
+                             x-cloak
+                             @keydown.escape.window="previewModal = false"
+                             @click.self="previewModal = false"
+                             class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+                            <div class="relative max-w-5xl w-full bg-white rounded-2xl p-5 sm:p-7 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+                                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                                    <div>
+                                        <h4 class="font-headline text-base sm:text-lg font-bold text-slate-900">Desain Resmi Kartu Tanda Anggota (KTA) INAKI</h4>
+                                        <p class="text-xs text-slate-500">Ilustrasi tampak depan dan tampak belakang menggunakan data fiktif (contoh).</p>
+                                    </div>
+                                    <button type="button" @click="previewModal = false" aria-label="Tutup Pratinjau KTA" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
+                                        <span class="material-symbols-outlined text-[20px]">close</span>
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div class="space-y-2">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tampak Depan</span>
+                                        <x-kta-card
+                                            side="depan"
+                                            size="lg"
+                                            name="BUDI SANTOSO"
+                                            number="0725000001"
+                                            organization="KEMENTERIAN CONTOH REPUBLIK INDONESIA"
+                                            :photo-url="asset('images/keanggotaan/kta-dummy-photo.jpg')"
+                                            valid-until="Jul 2028"
+                                        />
+                                    </div>
+                                    <div class="space-y-2">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tampak Belakang</span>
+                                        <x-kta-card side="belakang" size="lg" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
 
                     <!-- Description -->
                     <div class="p-5 flex flex-col flex-grow justify-between bg-white">
@@ -80,7 +110,7 @@
                                 <span class="text-sm font-bold text-slate-900 font-headline">Tampilan KTA Resmi</span>
                             </div>
                             <p class="text-xs text-slate-600 leading-relaxed">
-                                Struktur kartu tanda anggota elektronik dilengkapi QR Code autentikasi, nomor identitas terstandar, dan legalitas organisasi profesi terdaftar.
+                                Contoh desain resmi Kartu Tanda Anggota INAKI (tampak depan &amp; belakang) lengkap dengan nomor identitas anggota, masa berlaku, dan Spirit INAKI. Klik kartu untuk memperbesar.
                             </p>
                         </div>
                         <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">

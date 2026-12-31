@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export APP_DIR="$PWD"
+    - export PUBLIC_HTML="$HOME/public_html"
+    - export PHP_BIN="$(command -v php || echo /usr/local/bin/php)"
+    # Jika public_html adalah folder terpisah (bukan symlink ke inaki-website/public), sinkronkan aset publik terbaru
+    - 'if [ -d "$PUBLIC_HTML" ] && [ ! -L "$PUBLIC_HTML" ] && [ "$PUBLIC_HTML" != "$APP_DIR/public" ]; then mkdir -p "$PUBLIC_HTML/build" "$PUBLIC_HTML/images/keanggotaan"; rm -rf "$PUBLIC_HTML/build/assets"; /bin/cp -R "$APP_DIR/public/build/." "$PUBLIC_HTML/build/"; /bin/cp -R "$APP_DIR/public/images/." "$PUBLIC_HTML/images/"; rm -f "$PUBLIC_HTML/files/anggaran-dasar-inaki.pdf" "$PUBLIC_HTML/files/anggaran-rumah-tangga-inaki.pdf" "$PUBLIC_HTML/files/buku-pedoman-darurat-bencana-inaki-2026.pdf" "$PUBLIC_HTML/files/buku-prosiding-layanan-dasar-inaki-2026.pdf"; fi'
+    # Jalankan migrasi database & bersihkan cache Laravel (hanya jika .env sudah ada di server)
+    - 'if [ -f "$APP_DIR/.env" ]; then cd "$APP_DIR" && "$PHP_BIN" artisan migrate --force && "$PHP_BIN" artisan optimize:clear; fi'

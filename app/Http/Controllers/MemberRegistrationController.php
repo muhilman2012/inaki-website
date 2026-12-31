@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Member;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -70,18 +71,13 @@ class MemberRegistrationController extends Controller
             'file_foto.mimes' => 'Pas foto harus berformat JPG, JPEG, atau PNG.',
         ]);
 
-        // Simpan Berkas Unggahan
-        $pathSk = $request->file('file_sk')->store('members/sk', 'public');
-        $pathTf = $request->file('file_tf')->store('members/tf', 'public');
-        $pathFoto = $request->file('file_foto')->store('members/foto', 'public');
-
         // Standarisasi Teks Huruf Kapital Sesuai Ketentuan Formulir
         $namaFormatted = Str::upper(trim($validated['nama']));
         $tempatLahirFormatted = Str::upper(trim($validated['tempat_lahir']));
         $organisasiFormatted = Str::upper(trim($validated['nama_organisasi']));
         $unitFormatted = Str::upper(trim($validated['unit_organisasi']));
-        $jenisJfakCustom = !empty($validated['jenis_jfak_custom']) ? Str::upper(trim($validated['jenis_jfak_custom'])) : null;
-        $kepakaranCustom = !empty($validated['kepakaran_custom']) ? Str::upper(trim($validated['kepakaran_custom'])) : null;
+        $jenisJfakCustom = ! empty($validated['jenis_jfak_custom']) ? Str::upper(trim($validated['jenis_jfak_custom'])) : null;
+        $kepakaranCustom = ! empty($validated['kepakaran_custom']) ? Str::upper(trim($validated['kepakaran_custom'])) : null;
 
         // Bersihkan NIP (hapus spasi jika ada)
         $nipClean = Str::replace(' ', '', trim($validated['nip']));
@@ -89,30 +85,40 @@ class MemberRegistrationController extends Controller
         // Buat Kode Registrasi Unik
         $registrationCode = Member::generateRegistrationCode();
 
-        $member = Member::create([
-            'registration_code' => $registrationCode,
-            'nama' => $namaFormatted,
-            'tempat_lahir' => $tempatLahirFormatted,
-            'tanggal_lahir' => $validated['tanggal_lahir'],
-            'jenis_kelamin' => $validated['jenis_kelamin'],
-            'agama' => Str::upper($validated['agama']),
-            'tipe_profesi' => $validated['tipe_profesi'],
-            'jenis_jfak' => $validated['jenis_jfak'],
-            'jenis_jfak_custom' => $jenisJfakCustom,
-            'nip' => $nipClean,
-            'pangkat_gol' => $validated['pangkat_gol'],
-            'pendidikan_terakhir' => $validated['pendidikan_terakhir'],
-            'nama_organisasi' => $organisasiFormatted,
-            'unit_organisasi' => $unitFormatted,
-            'kepakaran' => $validated['kepakaran'],
-            'kepakaran_custom' => $kepakaranCustom,
-            'hp' => trim($validated['hp']),
-            'email' => Str::lower(trim($validated['email'])),
-            'file_sk' => $pathSk,
-            'file_tf' => $pathTf,
-            'file_foto' => $pathFoto,
-            'status' => 'pending',
-        ]);
+        $paths = [];
+        try {
+            foreach (['sk', 'tf', 'foto'] as $kind) {
+                $path = $request->file("file_{$kind}")->store("members/{$kind}", 'local');
+                abort_unless($path, 500, 'Berkas gagal disimpan.');
+                $paths["file_{$kind}"] = $path;
+            }
+
+            $member = Member::create($paths + [
+                'registration_code' => $registrationCode,
+                'nama' => $namaFormatted,
+                'tempat_lahir' => $tempatLahirFormatted,
+                'tanggal_lahir' => $validated['tanggal_lahir'],
+                'jenis_kelamin' => $validated['jenis_kelamin'],
+                'agama' => Str::upper($validated['agama']),
+                'tipe_profesi' => $validated['tipe_profesi'],
+                'jenis_jfak' => $validated['jenis_jfak'],
+                'jenis_jfak_custom' => $jenisJfakCustom,
+                'nip' => $nipClean,
+                'pangkat_gol' => $validated['pangkat_gol'],
+                'pendidikan_terakhir' => $validated['pendidikan_terakhir'],
+                'nama_organisasi' => $organisasiFormatted,
+                'unit_organisasi' => $unitFormatted,
+                'kepakaran' => $validated['kepakaran'],
+                'kepakaran_custom' => $kepakaranCustom,
+                'hp' => trim($validated['hp']),
+                'email' => Str::lower(trim($validated['email'])),
+                'status' => 'pending',
+            ]);
+        } catch (\Throwable $exception) {
+            Storage::disk('local')->delete(array_values($paths));
+
+            throw $exception;
+        }
 
         return redirect()->route('keanggotaan.sukses', ['code' => $member->registration_code])
             ->with('registration_success', true);

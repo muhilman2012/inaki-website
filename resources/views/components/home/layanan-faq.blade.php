@@ -48,62 +48,34 @@
                 </p>
             </div>
 
-            @php
-            $faqs = [
-                [
-                    'id' => 1,
-                    'q' => 'Apakah keanggotaan INAKI hanya untuk Jabatan Fungsional Analis Kebijakan?',
-                    'a' => 'Tidak. Sesuai Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART) INAKI, keanggotaan bersifat inklusif. Selain Analis Kebijakan (JFAK) aktif, INAKI membuka pintu keanggotaan bagi ASN di luar jabatan fungsional, akademisi, peneliti independen, serta praktisi kebijakan publik di sektor non-pemerintah.'
-                ],
-                [
-                    'id' => 2,
-                    'q' => 'Apa persyaratan untuk menjadi Anggota INAKI?',
-                    'a' => 'Syarat utama mencakup pengisian formulir pendaftaran daring di portal resmi, melampirkan SK Pengangkatan JFAK (bagi analis ASN) atau surat keterangan institusi/bukti portofolio kebijakan (bagi non-ASN), serta kesediaan mematuhi Pedoman Kode Etik dan Kode Perilaku Analis Kebijakan Indonesia.'
-                ],
-                [
-                    'id' => 3,
-                    'q' => 'Iuran keanggotaan digunakan untuk apa saja?',
-                    'a' => 'Seluruh iuran dikelola secara transparan dan diaudit berkala untuk membiayai operasional advokasi regulasi, pemeliharaan sistem repositori jurnal/e-library, penyelenggaraan bedah policy brief mingguan tanpa biaya tambahan bagi anggota, serta penguatan komisariat daerah.'
-                ],
-                [
-                    'id' => 4,
-                    'q' => 'Apakah benefit bergabung menjadi anggota INAKI?',
-                    'a' => 'Anggota memperoleh Kartu Tanda Anggota (KTA) resmi ber-NRA nasional, akses gratis/prioritas ke forum pelatihan bernilai SKP, pendampingan uji kompetensi dan kenaikan jenjang JFAK, akses penuh repositori digital naskah kebijakan, dan jejaring pertukaran data antar-Kementerian/Lembaga/Pemda.'
-                ],
-                [
-                    'id' => 5,
-                    'q' => 'Apa kegunaan dari nomor anggota (NRA) & KTA Digital?',
-                    'a' => 'Nomor Registrasi Anggota (NRA) merupakan identitas validitas profesi yang diakui dalam instrumen verifikasi portofolio analis kebijakan, integrasi portal uji kompetensi LAN RI, serta verifikasi delegasi resmi konferensi kebijakan internasional.'
-                ]
-            ];
-            @endphp
-
             <div class="flex flex-col gap-2">
-                @foreach($faqs as $faq)
+                @forelse($faqs as $faq)
                 <div class="rounded-2xl bg-surface-container-lowest p-4 shadow-sm transition-all">
                     <button type="button"
-                            @click="activeFaq = (activeFaq === {{ $faq['id'] }} ? null : {{ $faq['id'] }})"
-                            :aria-expanded="activeFaq === {{ $faq['id'] }} ? 'true' : 'false'"
-                            aria-controls="faq-answer-{{ $faq['id'] }}"
+                            @click="activeFaq = (activeFaq === {{ $faq->id }} ? null : {{ $faq->id }})"
+                            :aria-expanded="activeFaq === {{ $faq->id }} ? 'true' : 'false'"
+                            aria-controls="faq-answer-{{ $faq->id }}"
                             class="w-full flex items-center justify-between text-left gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-lg p-1">
                         <span class="font-headline text-base text-on-surface font-semibold">
-                            {{ $faq['q'] }}
+                            {{ $faq->title }}
                         </span>
                         <span class="material-symbols-outlined text-[22px] text-primary shrink-0 transition-transform duration-300"
-                              :class="activeFaq === {{ $faq['id'] }} ? 'rotate-180' : ''"
+                              :class="activeFaq === {{ $faq->id }} ? 'rotate-180' : ''"
                               aria-hidden="true">
                             expand_more
                         </span>
                     </button>
-                    <div id="faq-answer-{{ $faq['id'] }}"
+                    <div id="faq-answer-{{ $faq->id }}"
                          role="region"
-                         x-show="activeFaq === {{ $faq['id'] }}" 
+                         x-show="activeFaq === {{ $faq->id }}"
                          x-collapse
                          class="pt-3 text-sm text-on-surface-variant leading-relaxed">
-                        {{ $faq['a'] }}
+                        {{ $faq->body }}
                     </div>
                 </div>
-                @endforeach
+                @empty
+                    <p class="text-sm text-slate-600">Belum ada FAQ yang diterbitkan.</p>
+                @endforelse
             </div>
         </div>
     </div>

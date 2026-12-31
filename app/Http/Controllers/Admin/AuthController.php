@@ -30,19 +30,20 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
+            'email' => ['required', 'string', 'email', 'max:254'],
+            'password' => ['required', 'string', 'max:72'],
         ], [
             'email.required' => 'Alamat email administrator wajib diisi.',
             'email.email' => 'Format alamat email tidak valid.',
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        $throttleKey = Str::transliterate(Str::lower($request->input('email')) . '|' . $request->ip());
+        $throttleKey = Str::transliterate(Str::lower($request->input('email')).'|'.$request->ip());
 
         // Perlindungan serangan Brute-Force (Maks 5 percobaan per menit)
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
+
             return back()->withInput($request->only('email', 'remember'))
                 ->withErrors([
                     'email' => "Terlalu banyak percobaan login gagal. Demi keamanan, silakan tunggu {$seconds} detik sebelum mencoba kembali.",
@@ -51,7 +52,7 @@ class AuthController extends Controller
 
         $remember = $request->boolean('remember');
 
-        if (!Auth::attempt($credentials, $remember)) {
+        if (! Auth::attempt($credentials, $remember)) {
             RateLimiter::hit($throttleKey, 60);
 
             $attemptsLeft = RateLimiter::remaining($throttleKey, 5);
@@ -66,7 +67,7 @@ class AuthController extends Controller
         $user = Auth::user();
 
         // Validasi status aktif akun
-        if (!$user->is_active) {
+        if (! $user->is_active) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
@@ -76,7 +77,7 @@ class AuthController extends Controller
         }
 
         // Validasi hak akses role administrator
-        if (!$user->isAdmin()) {
+        if (! $user->isAdmin()) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
@@ -98,7 +99,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(route('admin.dashboard'))
-            ->with('success', 'Selamat datang kembali, ' . $user->name . '! Sesi Administrator aktif.');
+            ->with('success', 'Selamat datang kembali, '.$user->name.'! Sesi Administrator aktif.');
     }
 
     /**

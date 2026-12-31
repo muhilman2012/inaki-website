@@ -73,46 +73,46 @@
                 {{ $metrics['total_publications'] }} Dokumen
             </div>
             <div class="mt-2 flex items-center justify-between text-xs">
-                <span class="text-slate-500">Ukuran: {{ $metrics['storage_used'] }}</span>
+                <span class="text-slate-500">PDF &amp; regulasi</span>
                 <a href="{{ route('admin.publikasi') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
                     Kelola &rarr;
                 </a>
             </div>
         </div>
 
-        <!-- Card 3: Regulasi JFAK -->
+        <!-- Berita -->
         <div class="bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-slate-300 hover:shadow-sm transition-all shadow-xs group">
             <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Direktori Regulasi</span>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Berita</span>
                 <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                     <span class="material-symbols-outlined text-[22px]">gavel</span>
                 </div>
             </div>
             <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-headline">
-                {{ $metrics['total_regulations'] }} Aturan
+                {{ $metrics['total_news'] }} Berita
             </div>
             <div class="mt-2 flex items-center justify-between text-xs">
-                <span class="text-emerald-700 font-semibold">AD/ART &amp; PerLAN</span>
-                <a href="{{ route('admin.regulasi') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+                <span class="text-emerald-700 font-semibold">Draf &amp; terbit</span>
+                <a href="{{ route('admin.content.index', 'berita') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
                     Daftar &rarr;
                 </a>
             </div>
         </div>
 
-        <!-- Card 4: Total Unduhan -->
+        <!-- Konten keanggotaan -->
         <div class="bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-slate-300 hover:shadow-sm transition-all shadow-xs group">
             <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Aktivitas Unduhan</span>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Konten Keanggotaan</span>
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                     <span class="material-symbols-outlined text-[22px]">download</span>
                 </div>
             </div>
             <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-headline">
-                {{ number_format($metrics['total_downloads'], 0, ',', '.') }}
+                {{ $metrics['total_membership_content'] }} Konten
             </div>
             <div class="mt-2 flex items-center justify-between text-xs">
-                <span class="text-blue-700 font-semibold">Tercatat di Server</span>
-                <span class="text-slate-400">Terproteksi</span>
+                <span class="text-blue-700 font-semibold"><a href="{{ route('admin.content.index', 'informasi') }}">Informasi &rarr;</a></span>
+                <a class="font-semibold text-blue-700" href="{{ route('admin.content.index', 'faq') }}">FAQ &rarr;</a>
             </div>
         </div>
 
@@ -166,7 +166,7 @@
                                              {{ $file['title'] }}
                                         </p>
                                         <p class="text-[11px] text-slate-500 font-mono truncate mt-0.5">
-                                            {{ $file['filename'] }} &bull; {{ $file['pages'] }} Hlm
+                                            {{ $file['filename'] }}
                                         </p>
                                     </div>
                                 </div>
@@ -183,7 +183,7 @@
                                 @if($file['exists'])
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                        Tersedia &amp; Aktif
+                                        Berkas tersedia
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
@@ -195,15 +195,14 @@
                             <td class="py-4 px-5 text-right">
                                 <div class="inline-flex items-center gap-1">
                                     <a 
-                                        href="{{ route('publikasi.baca', $file['slug']) }}" 
-                                        target="_blank" 
+                                        href="{{ route('admin.content.edit', ['publikasi', $file['id']]) }}"
                                         class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
-                                        title="Pratinjau PDF di Tab Baru"
+                                        title="Edit publikasi"
                                     >
-                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        <span class="material-symbols-outlined text-[18px]">edit</span>
                                     </a>
                                     <a 
-                                        href="{{ route('publikasi.unduh', $file['slug']) }}" 
+                                        href="{{ route('admin.content.file', ['publikasi', $file['id']]) }}"
                                         class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
                                         title="Unduh Berkas Asli"
                                     >

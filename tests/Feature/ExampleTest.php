@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */
@@ -43,8 +45,25 @@ class ExampleTest extends TestCase
         $response->assertSee('Standardisasi Administrasi');
         $response->assertSee('Tinjauan Kartu Tanda Anggota');
         $response->assertSee('KTA Digital Resmi');
+        $response->assertSee('BUDI SANTOSO');
+        $response->assertSee('kta-dummy-photo.jpg');
+        $response->assertDontSee('HARIS FAOZAN');
+        $response->assertDontSee('BENNY ISWARDI');
         $response->assertSee('Tahapan Verifikasi');
         $response->assertSee('Portal Layanan Terpadu');
+    }
+
+    public function test_tentang_kami_sk_kepengurusan_pdf_can_be_downloaded(): void
+    {
+        $this->get('/tentang-kami')
+            ->assertStatus(200)
+            ->assertSee('Struktur Organisasi Ikatan Nasional Analis Kebijakan')
+            ->assertSee(route('tentang.sk-kepengurusan'));
+
+        $response = $this->get(route('tentang.sk-kepengurusan'));
+
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Type', 'application/pdf');
     }
 
     public function test_publikasi_page_has_no_badge_and_links_to_repository_login(): void

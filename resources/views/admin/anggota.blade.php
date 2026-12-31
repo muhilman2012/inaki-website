@@ -145,8 +145,8 @@
                             <td class="py-4 px-5">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
-                                        @if($member->file_foto && file_exists(public_path('storage/' . $member->file_foto)))
-                                            <img src="{{ asset('storage/' . $member->file_foto) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
+                                        @if($member->file_foto && \Illuminate\Support\Facades\Storage::disk('local')->exists($member->file_foto))
+                                            <img src="{{ route('admin.anggota.dokumen', [$member->id, 'foto']) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
                                         @else
                                             <span class="material-symbols-outlined text-[20px] text-slate-400">person</span>
                                         @endif

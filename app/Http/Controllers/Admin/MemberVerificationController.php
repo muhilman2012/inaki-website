@@ -7,7 +7,10 @@ use App\Models\Member;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class MemberVerificationController extends Controller
 {
@@ -17,7 +20,7 @@ class MemberVerificationController extends Controller
     public function index(Request $request): View
     {
         $status = $request->input('status', 'all');
-        $search = trim($request->input('q', ''));
+        $search = trim($request->string('q')->limit(150)->toString());
         $tipe = $request->input('tipe', 'all');
 
         $query = Member::query()->latest();
@@ -64,6 +67,19 @@ class MemberVerificationController extends Controller
         return view('admin.anggota-detail', compact('member'));
     }
 
+    public function document(int $id, string $kind): BinaryFileResponse
+    {
+        $file = Member::findOrFail($id)->{"file_{$kind}"};
+        abort_unless($file && preg_match('#^members/'.preg_quote($kind, '#').'/[A-Za-z0-9_-]+\.(pdf|jpg|jpeg|png)$#iD', $file), 404);
+
+        $path = Storage::disk('local')->path($file);
+        abort_unless(is_file($path), 404);
+
+        $headers = ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff'];
+
+        return $kind === 'foto' ? response()->file($path, $headers) : response()->download($path, null, $headers);
+    }
+
     /**
      * Setujui pendaftaran dan terbitkan Nomor KTA Digital.
      */
@@ -71,13 +87,17 @@ class MemberVerificationController extends Controller
     {
         $member = Member::findOrFail($id);
 
-        $customKta = trim($request->input('custom_kta', ''));
+        $data = $request->validate([
+            'custom_kta' => ['nullable', 'string', 'max:100', Rule::unique('members', 'nomor_kta')->ignore($member)],
+            'catatan_verifikasi' => ['nullable', 'string', 'max:500'],
+        ]);
+        $customKta = $data['custom_kta'] ?? '';
         $nomorKta = $customKta !== '' ? $customKta : ($member->nomor_kta ?: Member::generateKtaNumber());
 
         $member->update([
             'status' => 'verified',
             'nomor_kta' => $nomorKta,
-            'catatan_verifikasi' => $request->input('catatan_verifikasi', 'Berkas persyaratan lengkap, transfer pembayaran tervalidasi, dan KTA Digital resmi diterbitkan.'),
+            'catatan_verifikasi' => $data['catatan_verifikasi'] ?? 'Berkas persyaratan lengkap, transfer pembayaran tervalidasi, dan KTA Digital resmi diterbitkan.',
             'verified_at' => now(),
             'verified_by' => Auth::id(),
         ]);

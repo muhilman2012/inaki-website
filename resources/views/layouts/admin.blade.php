@@ -91,16 +91,17 @@
 
                     <div>
                         <div class="px-3 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                            Publikasi &amp; Regulasi
+                            Konten Website
                         </div>
                         <ul class="space-y-1">
+                            @include('admin.content.nav')
                             <li>
-                                <a href="{{ route('admin.publikasi') }}" class="flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('admin.publikasi') ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                                <a href="{{ route('admin.publikasi') }}" class="flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all {{ request()->route('type') === 'publikasi' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <div class="flex items-center gap-3">
-                                        <span class="material-symbols-outlined text-[20px] {{ request()->routeIs('admin.publikasi') ? 'text-white' : 'text-amber-500' }}">menu_book</span>
+                                        <span class="material-symbols-outlined text-[20px] {{ request()->route('type') === 'publikasi' ? 'text-white' : 'text-amber-500' }}">menu_book</span>
                                         <span>Kelola Publikasi</span>
                                     </div>
-                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 text-slate-600 border border-slate-200">4 File</span>
+
                                 </a>
                             </li>
                             <li>
@@ -109,7 +110,7 @@
                                         <span class="material-symbols-outlined text-[20px] {{ request()->routeIs('admin.regulasi') ? 'text-white' : 'text-emerald-600' }}">gavel</span>
                                         <span>Direktori Regulasi</span>
                                     </div>
-                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 text-slate-600 border border-slate-200">18 Aturan</span>
+
                                 </a>
                             </li>
                         </ul>
@@ -211,19 +212,20 @@
                     <!-- Kategori Konten & Publikasi -->
                     <div>
                         <div class="px-3 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                            Publikasi &amp; Regulasi
+                            Konten Website
                         </div>
                         <ul class="space-y-1">
+                            @include('admin.content.nav')
                             <li>
                                 <a 
                                     href="{{ route('admin.publikasi') }}" 
-                                    class="flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 {{ request()->routeIs('admin.publikasi') ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                                    class="flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 {{ request()->route('type') === 'publikasi' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
                                 >
                                     <div class="flex items-center gap-3">
-                                        <span class="material-symbols-outlined text-[20px] {{ request()->routeIs('admin.publikasi') ? 'text-white' : 'text-amber-500' }}">menu_book</span>
+                                        <span class="material-symbols-outlined text-[20px] {{ request()->route('type') === 'publikasi' ? 'text-white' : 'text-amber-500' }}">menu_book</span>
                                         <span>Kelola Publikasi</span>
                                     </div>
-                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 text-slate-600 border border-slate-200">4 File</span>
+
                                 </a>
                             </li>
                             <li>
@@ -235,7 +237,7 @@
                                         <span class="material-symbols-outlined text-[20px] {{ request()->routeIs('admin.regulasi') ? 'text-white' : 'text-emerald-600' }}">gavel</span>
                                         <span>Direktori Regulasi</span>
                                     </div>
-                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 text-slate-600 border border-slate-200">18 Aturan</span>
+
                                 </a>
                             </li>
                         </ul>

@@ -20,8 +20,8 @@
     <div class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="flex items-start sm:items-center gap-4">
             <div class="w-16 h-20 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shrink-0 shadow-xs">
-                @if($member->file_foto && file_exists(public_path('storage/' . $member->file_foto)))
-                    <img src="{{ asset('storage/' . $member->file_foto) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
+                @if($member->file_foto && \Illuminate\Support\Facades\Storage::disk('local')->exists($member->file_foto))
+                    <img src="{{ route('admin.anggota.dokumen', [$member->id, 'foto']) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
                 @else
                     <div class="w-full h-full flex items-center justify-center text-slate-400">
                         <span class="material-symbols-outlined text-[32px]">person</span>
@@ -217,56 +217,92 @@
         <div class="lg:col-span-5 space-y-6">
             
             <!-- KTA Digital Interactive Preview Card -->
-            <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs relative overflow-hidden">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            @php
+                $memberPhotoUrl = ($member->file_foto && \Illuminate\Support\Facades\Storage::disk('local')->exists($member->file_foto))
+                    ? route('admin.anggota.dokumen', [$member->id, 'foto'])
+                    : null;
+                $memberKtaNumber = $member->nomor_kta ?? '0725XXXXXX';
+                $memberValidUntil = ($member->verified_at ?? now())->copy()->addYears(3)->translatedFormat('M Y');
+            @endphp
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs relative overflow-hidden" x-data="{ side: 'depan', previewModal: false }">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                     <span class="text-[11px] font-bold text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-[16px] text-blue-600">credit_card</span>
                         <span>Pratinjau KTA Digital INAKI</span>
                     </span>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-mono border border-blue-200">Standar DPP 2026</span>
+                    <div class="flex items-center gap-1.5">
+                        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-[10px] font-semibold">
+                            <button type="button" @click="side = 'depan'" :class="side === 'depan' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all cursor-pointer">
+                                Depan
+                            </button>
+                            <button type="button" @click="side = 'belakang'" :class="side === 'belakang' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all cursor-pointer">
+                                Belakang
+                            </button>
+                        </div>
+                        <button type="button" @click="previewModal = true" title="Perbesar KTA Depan & Belakang" aria-label="Perbesar Pratinjau KTA Anggota" class="w-6 h-6 rounded-md bg-slate-50 border border-slate-200 text-slate-600 hover:text-[#0B4F6C] hover:border-[#0B4F6C]/40 flex items-center justify-center transition-colors cursor-pointer">
+                            <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Realistic Digital KTA Card Widget -->
-                <div class="rounded-2xl p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-blue-400/40 shadow-md relative text-white">
-                    <!-- Top INAKI Header on KTA -->
-                    <div class="flex items-center justify-between border-b border-blue-500/30 pb-2 mb-3">
-                        <div class="flex items-center gap-2">
-                            <img src="{{ asset('images/logo-header.png') }}" alt="Logo INAKI" class="h-6 w-auto">
-                            <div>
-                                <p class="text-[10px] font-extrabold tracking-wider leading-none">INAKI</p>
-                                <p class="text-[8px] text-blue-300 uppercase leading-tight">Ikatan Analis Kebijakan Indonesia</p>
-                            </div>
-                        </div>
-                        <span class="text-[8px] font-bold px-1.5 py-0.5 rounded bg-amber-400 text-slate-950">KTA DIGITAL</span>
-                    </div>
+                <!-- Official INAKI KTA Card Widget -->
+                <div x-show="side === 'depan'" @click="previewModal = true" class="cursor-zoom-in">
+                    <x-kta-card
+                        side="depan"
+                        size="sm"
+                        :name="$member->nama"
+                        :number="$memberKtaNumber"
+                        :organization="$member->nama_organisasi"
+                        :photo-url="$memberPhotoUrl"
+                        :valid-until="$memberValidUntil"
+                    />
+                </div>
+                <div x-show="side === 'belakang'" x-cloak @click="previewModal = true" class="cursor-zoom-in">
+                    <x-kta-card side="belakang" size="sm" />
+                </div>
 
-                    <!-- KTA Body -->
-                    <div class="flex items-start gap-3">
-                        <div class="w-16 h-20 rounded-lg bg-slate-800 border-2 border-amber-400/80 overflow-hidden shrink-0 shadow">
-                            @if($member->file_foto && file_exists(public_path('storage/' . $member->file_foto)))
-                                <img src="{{ asset('storage/' . $member->file_foto) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
-                            @else
-                                <div class="w-full h-full flex items-center justify-center text-slate-400 text-[10px]">
-                                    Foto 3x4
+                <!-- Lightbox Modal: Pratinjau KTA Anggota Depan & Belakang -->
+                <template x-teleport="body">
+                    <div x-show="previewModal"
+                         x-cloak
+                         @keydown.escape.window="previewModal = false"
+                         @click.self="previewModal = false"
+                         class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+                        <div class="relative max-w-5xl w-full bg-white rounded-2xl p-5 sm:p-7 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                                <div>
+                                    <h4 class="font-headline text-base sm:text-lg font-bold text-slate-900">Pratinjau KTA Resmi: {{ $member->nama }}</h4>
+                                    <p class="text-xs text-slate-500">Nomor KTA: {{ $memberKtaNumber }} &bull; Berlaku s.d. {{ $memberValidUntil }}</p>
                                 </div>
-                            @endif
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-1">
-                            <p class="font-extrabold text-xs text-white uppercase leading-snug truncate">{{ $member->nama }}</p>
-                            <p class="text-[10px] font-mono text-emerald-300">NIP: {{ $member->nip }}</p>
-                            <p class="text-[9px] text-blue-200 leading-tight truncate">{{ $member->jenis_jfak }}</p>
-                            <p class="text-[8px] text-slate-300 uppercase leading-tight truncate">{{ $member->nama_organisasi }}</p>
-                            
-                            <div class="pt-1 flex items-center justify-between border-t border-slate-700/80 text-[8px] font-mono">
-                                <span class="text-amber-300 font-bold">{{ $member->nomor_kta ?? 'KTA-INAKI-2026-XXXX' }}</span>
-                                <span class="text-slate-400">Exp: 31/12/2027</span>
+                                <button type="button" @click="previewModal = false" aria-label="Tutup Pratinjau KTA" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined text-[20px]">close</span>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="space-y-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tampak Depan</span>
+                                    <x-kta-card
+                                        side="depan"
+                                        size="lg"
+                                        :name="$member->nama"
+                                        :number="$memberKtaNumber"
+                                        :organization="$member->nama_organisasi"
+                                        :photo-url="$memberPhotoUrl"
+                                        :valid-until="$memberValidUntil"
+                                    />
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tampak Belakang</span>
+                                    <x-kta-card side="belakang" size="lg" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </template>
 
                 <p class="text-[11px] text-slate-500 mt-3 text-center">
-                    Data nama dan foto di atas akan otomatis digenerate ke format PDF KTA Digital.
+                    Desain resmi KTA INAKI (tampak depan &amp; belakang). Klik kartu untuk memperbesar.
                 </p>
             </div>
 
@@ -292,7 +328,7 @@
                         </div>
                         @if($member->file_sk)
                             <a 
-                                href="{{ asset('storage/' . $member->file_sk) }}" 
+                                href="{{ route('admin.anggota.dokumen', [$member->id, 'sk']) }}"
                                 target="_blank" 
                                 class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-2xs"
                             >
@@ -314,7 +350,7 @@
                         </div>
                         @if($member->file_tf)
                             <a 
-                                href="{{ asset('storage/' . $member->file_tf) }}" 
+                                href="{{ route('admin.anggota.dokumen', [$member->id, 'tf']) }}"
                                 target="_blank" 
                                 class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-emerald-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-2xs"
                             >
@@ -336,7 +372,7 @@
                         </div>
                         @if($member->file_foto)
                             <a 
-                                href="{{ asset('storage/' . $member->file_foto) }}" 
+                                href="{{ route('admin.anggota.dokumen', [$member->id, 'foto']) }}"
                                 target="_blank" 
                                 class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-purple-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-2xs"
                             >

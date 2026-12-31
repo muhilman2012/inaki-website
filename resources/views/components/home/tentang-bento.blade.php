@@ -64,15 +64,15 @@
                 </div>
                 <div class="mt-2 flex flex-col">
                     <div class="flex items-baseline gap-2">
-                        <span class="font-headline text-4xl lg:text-5xl font-extrabold text-white tracking-tight">2,670</span>
+                        <span class="font-headline text-4xl lg:text-5xl font-extrabold text-white tracking-tight">3.548</span>
                         <span class="text-xs text-white/80">Anggota Terdaftar</span>
                     </div>
-                    <div class="flex items-center gap-2 mt-1">
-                        <span class="px-2 py-0.5 rounded-full bg-white/20 text-tertiary-fixed text-[10px] font-bold flex items-center gap-0.5">
-                            <span class="material-symbols-outlined text-[14px]">trending_up</span>
-                            +14.2%
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-white/20 text-tertiary-fixed text-[10px] font-bold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[13px]">verified</span>
+                            2.928 KTA Aktif
                         </span>
-                        <span class="text-xs text-white/75">pertumbuhan kuartal ini</span>
+                        <span class="text-xs text-white/80">dari 3.637 pendaftar (Pusdatin INAKI)</span>
                     </div>
                 </div>
                 <div class="mt-4 flex flex-col gap-2 bg-white/10 p-4 rounded-xl backdrop-blur-sm text-xs">
@@ -81,27 +81,31 @@
                             <span class="w-3 h-3 rounded-md bg-white"></span>
                             <span>JFAK (Jabatan Fungsional)</span>
                         </div>
-                        <span class="font-bold">2,595 (97.2%)</span>
+                        <span class="font-bold">3.461 (97,5%)</span>
                     </div>
                     <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden">
-                        <div class="bg-white h-full rounded-full" style="width: 97.2%"></div>
+                        <div class="bg-white h-full rounded-full" style="width: 97.5%"></div>
                     </div>
                     <div class="flex items-center justify-between text-white pt-1">
                         <div class="flex items-center gap-2">
                             <span class="w-3 h-3 rounded-md bg-tertiary-fixed"></span>
                             <span>Non-JFAK (Akademisi / Praktisi)</span>
                         </div>
-                        <span class="font-bold text-tertiary-fixed">75 (2.8%)</span>
+                        <span class="font-bold text-tertiary-fixed">87 (2,5%)</span>
                     </div>
                     <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden">
-                        <div class="bg-tertiary-fixed h-full rounded-full" style="width: 2.8%"></div>
+                        <div class="bg-tertiary-fixed h-full rounded-full" style="width: 2.5%"></div>
                     </div>
                 </div>
             </div>
-            <div class="pt-4 mt-2 relative z-10">
-                <a href="{{ url('/tentang-kami#statistik') }}" class="w-full py-2.5 rounded-xl bg-surface-container-lowest text-primary font-headline text-sm font-semibold hover:bg-surface-container-high transition-all flex items-center justify-center gap-2 shadow-sm">
+            <div class="pt-4 mt-2 relative z-10 flex flex-col sm:flex-row gap-2">
+                <a href="{{ url('/tentang-kami#statistik') }}" class="flex-1 py-2.5 px-3 rounded-xl bg-surface-container-lowest text-primary font-headline text-sm font-semibold hover:bg-surface-container-high transition-all flex items-center justify-center gap-1.5 shadow-sm">
                     <span>Lihat Detail Statistik</span>
                     <span class="material-symbols-outlined text-[16px]">bar_chart</span>
+                </a>
+                <a href="https://linktr.ee/inaki.id" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-headline text-xs font-semibold transition-all flex items-center justify-center gap-1.5 border border-white/20">
+                    <span>Pusdatin</span>
+                    <span class="material-symbols-outlined text-[15px]">open_in_new</span>
                 </a>
             </div>
         </div>

@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class Member extends Model
 {
@@ -80,17 +79,17 @@ class Member extends Model
      */
     public function getFotoUrlAttribute(): string
     {
-        return $this->file_foto ? asset('storage/' . $this->file_foto) : asset('images/icons/avatar-placeholder.png');
+        return $this->file_foto ? route('admin.anggota.dokumen', [$this->id, 'foto']) : asset('images/icons/avatar-placeholder.png');
     }
 
     public function getSkUrlAttribute(): string
     {
-        return $this->file_sk ? asset('storage/' . $this->file_sk) : '#';
+        return $this->file_sk ? route('admin.anggota.dokumen', [$this->id, 'sk']) : '#';
     }
 
     public function getTfUrlAttribute(): string
     {
-        return $this->file_tf ? asset('storage/' . $this->file_tf) : '#';
+        return $this->file_tf ? route('admin.anggota.dokumen', [$this->id, 'tf']) : '#';
     }
 
     /**
@@ -98,15 +97,15 @@ class Member extends Model
      */
     public static function generateRegistrationCode(): string
     {
-        $prefix = 'REG-' . date('Ym') . '-';
-        $latest = self::where('registration_code', 'like', $prefix . '%')->latest('id')->first();
+        $prefix = 'REG-'.date('Ym').'-';
+        $latest = self::where('registration_code', 'like', $prefix.'%')->latest('id')->first();
         $nextNumber = 1;
 
         if ($latest && preg_match('/-(\d+)$/', $latest->registration_code, $matches)) {
             $nextNumber = (int) $matches[1] + 1;
         }
 
-        return $prefix . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+        return $prefix.str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
     }
 
     /**
@@ -115,9 +114,9 @@ class Member extends Model
     public static function generateKtaNumber(): string
     {
         $year = date('Y');
-        $prefix = 'KTA-INAKI-' . $year . '-';
-        $count = self::whereNotNull('nomor_kta')->where('nomor_kta', 'like', $prefix . '%')->count() + 1;
+        $prefix = 'KTA-INAKI-'.$year.'-';
+        $count = self::whereNotNull('nomor_kta')->where('nomor_kta', 'like', $prefix.'%')->count() + 1;
 
-        return $prefix . str_pad((string) $count, 4, '0', STR_PAD_LEFT);
+        return $prefix.str_pad((string) $count, 4, '0', STR_PAD_LEFT);
     }
 }

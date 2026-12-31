@@ -62,7 +62,7 @@ class MemberRegistrationTest extends TestCase
      */
     public function test_prospective_member_can_register_successfully(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
 
         $skFile = UploadedFile::fake()->create('sk-jabatan.pdf', 500, 'application/pdf');
         $tfFile = UploadedFile::fake()->image('bukti-transfer.jpg', 600, 800);
@@ -104,11 +104,18 @@ class MemberRegistrationTest extends TestCase
         $this->assertStringStartsWith('REG-', $member->registration_code);
 
         // Verifikasi berkas tersimpan di storage
-        Storage::disk('public')->assertExists($member->file_sk);
-        Storage::disk('public')->assertExists($member->file_tf);
-        Storage::disk('public')->assertExists($member->file_foto);
+        Storage::disk('local')->assertExists($member->file_sk);
+        Storage::disk('local')->assertExists($member->file_tf);
+        Storage::disk('local')->assertExists($member->file_foto);
 
         $response->assertRedirect(route('keanggotaan.sukses', ['code' => $member->registration_code]));
+
+        $url = route('admin.anggota.dokumen', [$member->id, 'sk']);
+        $this->get($url)->assertRedirect(route('admin.login'));
+
+        $this->actingAs(User::factory()->create(['role' => 'admin', 'is_active' => true]))
+            ->get($url)->assertDownload();
+
     }
 
     /**
@@ -193,6 +200,8 @@ class MemberRegistrationTest extends TestCase
             ->assertStatus(200)
             ->assertSee('ANDI WIJAYA')
             ->assertSee('Pratinjau KTA Digital INAKI')
+            ->assertSee('KARTU TANDA ANGGOTA')
+            ->assertSee('SPIRIT')
             ->assertSee('Setujui & Terbitkan KTA Digital');
     }
 

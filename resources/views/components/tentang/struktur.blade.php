@@ -1,175 +1,116 @@
-<section class="w-full py-10 lg:py-14 scroll-mt-[225px] bg-surface-container-lowest" id="struktur">
-    <div class="max-w-7xl mx-auto px-8 flex flex-col gap-8" x-data="{ activePanel: 'pusat' }">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div class="flex flex-col gap-2">
-                <span class="text-xs text-primary font-bold uppercase tracking-wider">Tata Kelola & Lembaga Perhimpunan</span>
-                <h2 class="font-headline text-2xl lg:text-3xl font-bold text-on-surface">Struktur Organisasi</h2>
-                <p class="text-sm text-on-surface-variant max-w-2xl leading-relaxed">Bagan hierarki kepemimpinan Dewan Pengawas, Pengurus Pusat, dan Komite Instansional INAKI se-Indonesia.</p>
+<section class="w-full py-10 lg:py-14 scroll-mt-[225px] bg-surface-container-lowest" id="struktur" x-data="{ zoomOpen: false }">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col gap-8">
+        <!-- Header -->
+        <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-2xl lg:text-3xl font-bold text-on-surface">
+                Struktur Organisasi Ikatan Nasional Analis Kebijakan
+            </h2>
+        </div>
+
+        <!-- Bagan Struktur Organisasi Resmi -->
+        <div class="rounded-2xl bg-white border border-slate-200/80 p-4 sm:p-6 lg:p-8 shadow-sm">
+            <div class="relative group cursor-zoom-in" @click="zoomOpen = true" role="button" tabindex="0" @keydown.enter.prevent="zoomOpen = true" aria-label="Perbesar Bagan Struktur Organisasi INAKI">
+                <img src="{{ asset('images/struktur-organisasi-inaki.jpg') }}"
+                     alt="Bagan Struktur Organisasi Ikatan Nasional Analis Kebijakan (INAKI): Dewan Pembina, Dewan Pakar, Ketua Umum, Pengawas Pusat, Bendahara Umum & Wakil, Sekretariat Jenderal & Wakil, 4 Bidang, serta Komisariat / Wilayah / Kabupaten / Kota"
+                     class="w-full max-w-5xl mx-auto h-auto rounded-xl object-contain">
+                <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                    <span class="material-symbols-outlined text-[15px]">zoom_in</span>
+                    <span>Perbesar Bagan</span>
+                </span>
             </div>
-            <a href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high text-primary hover:bg-primary hover:text-on-primary font-headline text-xs font-semibold transition-all shadow-sm shrink-0">
+        </div>
+
+        <!-- Modal Perbesar Bagan -->
+        <template x-teleport="body">
+            <div x-show="zoomOpen"
+                 x-cloak
+                 @keydown.escape.window="zoomOpen = false"
+                 @click.self="zoomOpen = false"
+                 class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+                <div class="relative max-w-6xl w-full bg-white rounded-2xl p-3 sm:p-5 shadow-2xl">
+                    <button type="button"
+                            @click="zoomOpen = false"
+                            aria-label="Tutup Pratinjau Bagan"
+                            class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-slate-900 text-white hover:bg-blue-600 flex items-center justify-center shadow-lg transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                    <img src="{{ asset('images/struktur-organisasi-inaki.jpg') }}"
+                         alt="Bagan Struktur Organisasi Ikatan Nasional Analis Kebijakan (INAKI)"
+                         class="w-full h-auto max-h-[85vh] object-contain rounded-xl">
+                </div>
+            </div>
+        </template>
+
+        <!-- Tombol Unduh & Pratinjau SK Kepengurusan Resmi (di bawah struktur) -->
+        <div class="flex flex-wrap items-center gap-3">
+            <a href="{{ route('tentang.sk-kepengurusan') }}"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high text-primary hover:bg-primary hover:text-on-primary font-headline text-xs sm:text-sm font-semibold transition-all shadow-sm">
                 <span class="material-symbols-outlined text-[18px]">download</span>
                 <span>Unduh SK Kepengurusan Resmi (PDF)</span>
             </a>
+            <a href="{{ route('tentang.sk-kepengurusan', ['preview' => 1]) }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-primary hover:text-primary font-headline text-xs sm:text-sm font-semibold transition-all shadow-2xs">
+                <span class="material-symbols-outlined text-[17px]">visibility</span>
+                <span>Lihat Dokumen SK</span>
+            </a>
+            <span class="text-xs text-slate-500">
+                SK Ketua Umum INAKI No. 356/PP-INAKI/SK.01/X/2026 (Periode 2025–2028)
+            </span>
         </div>
 
-        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-surface-container-low text-on-surface-variant text-xs shadow-sm">
-            <span class="material-symbols-outlined text-primary text-[20px] shrink-0">info</span>
-            <span><em>* Klik pada bagan struktur organisasi di bawah untuk membuka detail kepengurusan masing-masing tingkatan.</em></span>
-        </div>
+        <!-- Daftar Komisariat / Wilayah / Kabupaten / Kota -->
+        @php
+            $cabangList = [
+                ['no' => 1, 'nama' => 'INAKI Komisariat LAN', 'sk' => '037/DPP-INAKI/SK.01/X/2026', 'tgl_sk' => '08 Oktober 2025', 'tgl_pengukuhan' => '09 Oktober 2025', 'ket' => '-'],
+                ['no' => 2, 'nama' => 'INAKI Komisariat BPOM', 'sk' => '70/DPP-INAKI/SK.01/XI/2026', 'tgl_sk' => '25 November 2025', 'tgl_pengukuhan' => '27 November 2025', 'ket' => '-'],
+                ['no' => 3, 'nama' => 'INAKI Komisariat BRIN', 'sk' => '320/DPP-INAKI/SK.01/VII/2026', 'tgl_sk' => '29 Juli 2026', 'tgl_pengukuhan' => '10 Agustus 2026', 'ket' => '-'],
+                ['no' => 4, 'nama' => 'INAKI Komisariat KemenPAN RB', 'sk' => '317/DPP-INAKI/SK.01/VII/2026', 'tgl_sk' => '21 Juli 2026', 'tgl_pengukuhan' => '22 Oktober 2026', 'ket' => '-'],
+                ['no' => 5, 'nama' => 'INAKI Komisariat Basarnas', 'sk' => '316/DPP-INAKI/SK.01/VII/2026', 'tgl_sk' => '21 Juli 2026', 'tgl_pengukuhan' => '29 Oktober 2026', 'ket' => '-'],
+                ['no' => 6, 'nama' => 'INAKI Komisariat Kemenkes', 'sk' => '362/PP-INAKI/SK.01/X/2026', 'tgl_sk' => '15 Oktober 2026', 'tgl_pengukuhan' => '12 November 2026', 'ket' => '-'],
+                ['no' => 7, 'nama' => 'INAKI Wilayah Jawa Barat', 'sk' => '347/PP-INAKI/SK.01/IX/2026', 'tgl_sk' => '16 September 2026', 'tgl_pengukuhan' => '30 September 2026', 'ket' => '-'],
+                ['no' => 8, 'nama' => 'INAKI Wilayah Kalimantan Timur', 'sk' => '331/PP-INAKI/SK.01/VIII/2026', 'tgl_sk' => '13 Agustus 2026', 'tgl_pengukuhan' => '26 November 2026', 'ket' => '-'],
+                ['no' => 9, 'nama' => 'INAKI Wilayah Jawa Timur', 'sk' => '373/PP-INAKI/SK.01/XI/2026', 'tgl_sk' => '16 November 2026', 'tgl_pengukuhan' => '16 Desember 2026', 'ket' => '-'],
+                ['no' => 10, 'nama' => 'INAKI Wilayah Jawa Tengah', 'sk' => '391/PP-INAKI/SK.01/XII/2026', 'tgl_sk' => '11 Desember 2026', 'tgl_pengukuhan' => '21 Desember 2026', 'ket' => '-'],
+            ];
+        @endphp
 
-        <!-- Accordion Panels -->
-        <div class="flex flex-col gap-4">
-            <!-- Panel 1: Pengurus Pusat -->
-            <div class="bg-surface-container-low rounded-2xl overflow-hidden shadow-sm transition-all duration-300">
-                <button @click="activePanel = (activePanel === 'pusat' ? null : 'pusat')" 
-                        class="w-full p-6 text-left flex items-center justify-between gap-4" type="button">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-[20px]">corporate_fare</span>
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="font-headline text-base font-bold text-on-surface">Struktur Organisasi Pengurus Pusat</span>
-                            <span class="text-xs text-on-surface-variant">Dewan Pengawas, Ketua Umum, Sekretariat Jenderal, Bendahara Umum, & Bidang Teknis</span>
-                        </div>
-                    </div>
-                    <span class="material-symbols-outlined text-outline transition-transform duration-300"
-                          :class="activePanel === 'pusat' ? 'rotate-180' : ''">expand_more</span>
-                </button>
-                <div x-show="activePanel === 'pusat'" x-collapse class="px-6 pb-6 pt-2 flex flex-col gap-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
-                            <span class="text-[10px] text-primary uppercase font-bold">Dewan Pengawas</span>
-                            <p class="font-headline text-sm font-bold text-on-surface">Dr. Tri Widodo W. Utomo, SH, MA</p>
-                            <span class="text-xs text-on-surface-variant">Kepala LAN RI (Ex-Officio Pembina)</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
-                            <span class="text-[10px] text-primary uppercase font-bold">Ketua Umum</span>
-                            <p class="font-headline text-sm font-bold text-on-surface">Drs. Agus Sudrajat, S.Sos, MA</p>
-                            <span class="text-xs text-on-surface-variant">Deputi Kajian Kebijakan & Inovasi</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
-                            <span class="text-[10px] text-primary uppercase font-bold">Sekretaris Jenderal</span>
-                            <p class="font-headline text-sm font-bold text-on-surface">Bambang Suhartono, S.IP, M.Si</p>
-                            <span class="text-xs text-on-surface-variant">Analis Kebijakan Ahli Madya</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
-                            <span class="text-[10px] text-primary uppercase font-bold">Bendahara Umum</span>
-                            <p class="font-headline text-sm font-bold text-on-surface">Rini Utami Wardani, SE, M.Ak</p>
-                            <span class="text-xs text-on-surface-variant">Analis Kebijakan Ahli Muda</span>
-                        </div>
-                    </div>
-
-                    <!-- Schematic Bidang Pusat -->
-                    <div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-4">
-                        <span class="font-headline text-sm text-on-surface font-bold flex items-center gap-2">
-                            <span class="material-symbols-outlined text-primary text-[18px]">schema</span>
-                            Hierarki Pembidangan Pengurus Pusat
-                        </span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                            <div class="p-3 rounded-lg bg-surface-container flex items-center gap-3">
-                                <span class="material-symbols-outlined text-primary">school</span>
-                                <div class="flex flex-col">
-                                    <span class="text-xs text-on-surface font-semibold">Bidang Pengembangan Kapasitas</span>
-                                    <span class="text-[11px] text-on-surface-variant">Pelatihan & Sertifikasi Berkelanjutan</span>
-                                </div>
-                            </div>
-                            <div class="p-3 rounded-lg bg-surface-container flex items-center gap-3">
-                                <span class="material-symbols-outlined text-primary">rule</span>
-                                <div class="flex flex-col">
-                                    <span class="text-xs text-on-surface font-semibold">Bidang Advokasi & Etika Profesi</span>
-                                    <span class="text-[11px] text-on-surface-variant">Penegakan Kode Etik Analis Kebijakan</span>
-                                </div>
-                            </div>
-                            <div class="p-3 rounded-lg bg-surface-container flex items-center gap-3">
-                                <span class="material-symbols-outlined text-primary">hub</span>
-                                <div class="flex flex-col">
-                                    <span class="text-xs text-on-surface font-semibold">Bidang Kerja Sama & Publikasi</span>
-                                    <span class="text-[11px] text-on-surface-variant">Jejaring Nasional, Global & Jurnal Ilmiah</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="flex flex-col gap-4 pt-2" id="daftar-cabang">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h3 class="font-headline text-xl lg:text-2xl font-bold text-primary">
+                    Daftar Komisariat / Wilayah / Kabupaten / Kota
+                </h3>
+                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full w-fit">
+                    {{ count($cabangList) }} Komisariat &amp; Wilayah Terbentuk
+                </span>
             </div>
 
-            <!-- Panel 2: Komite INAKI LAN -->
-            <div class="bg-surface-container-low rounded-2xl overflow-hidden shadow-sm transition-all duration-300">
-                <button @click="activePanel = (activePanel === 'lan' ? null : 'lan')" 
-                        class="w-full p-6 text-left flex items-center justify-between gap-4" type="button">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-[20px]">account_balance</span>
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="font-headline text-base font-bold text-on-surface">Struktur Organisasi Komite INAKI LAN</span>
-                            <span class="text-xs text-on-surface-variant">Ditetapkan 8 Oktober 2025 • Komite Pembina Instansional Pusat</span>
-                        </div>
-                    </div>
-                    <span class="material-symbols-outlined text-outline transition-transform duration-300"
-                          :class="activePanel === 'lan' ? 'rotate-180' : ''">expand_more</span>
-                </button>
-                <div x-show="activePanel === 'lan'" x-collapse class="px-6 pb-6 pt-2 flex flex-col gap-4">
-                    <p class="text-sm text-on-surface-variant leading-relaxed">
-                        Komite INAKI Lembaga Administrasi Negara bertindak sebagai simpul koordinasi percontohan penerapan standar kompetensi analis kebijakan tingkat instansi pembina, mengoordinasikan telaah regulasi lintas kedeputian dan kurikulum jabatan fungsional.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm">
-                            <span class="text-[10px] text-outline uppercase font-semibold">Ketua Komite LAN</span>
-                            <p class="font-headline text-sm font-bold text-on-surface mt-1">Dra. Sri Wahyuni, M.Si</p>
-                            <span class="text-xs text-on-surface-variant">Puslatbang KHAN</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm">
-                            <span class="text-[10px] text-outline uppercase font-semibold">Sekretaris Komite</span>
-                            <p class="font-headline text-sm font-bold text-on-surface mt-1">Fajar Irawan, S.Sos, MPA</p>
-                            <span class="text-xs text-on-surface-variant">Pusat Pembinaan Analis Kebijakan</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm">
-                            <span class="text-[10px] text-outline uppercase font-semibold">SK Penetapan</span>
-                            <p class="font-headline text-sm font-bold text-on-surface mt-1">Kep-LAN 88/KOM-INAKI/2025</p>
-                            <span class="text-xs text-on-surface-variant">Tanggal: 8 Oktober 2025</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Panel 3: Komite INAKI BPOM -->
-            <div class="bg-surface-container-low rounded-2xl overflow-hidden shadow-sm transition-all duration-300">
-                <button @click="activePanel = (activePanel === 'bpom' ? null : 'bpom')" 
-                        class="w-full p-6 text-left flex items-center justify-between gap-4" type="button">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="font-headline text-base font-bold text-on-surface">Struktur Organisasi Komite INAKI BPOM</span>
-                            <span class="text-xs text-on-surface-variant">Ditetapkan 25 November 2025 • Komite Pengawasan Regulasi Obat & Makanan</span>
-                        </div>
-                    </div>
-                    <span class="material-symbols-outlined text-outline transition-transform duration-300"
-                          :class="activePanel === 'bpom' ? 'rotate-180' : ''">expand_more</span>
-                </button>
-                <div x-show="activePanel === 'bpom'" x-collapse class="px-6 pb-6 pt-2 flex flex-col gap-4">
-                    <p class="text-sm text-on-surface-variant leading-relaxed">
-                        Komite INAKI Badan Pengawas Obat dan Makanan berfokus pada advokasi bukti ilmiah standardisasi regulasi keamanan pangan, kefarmasian, dan suplemen kesehatan dalam tata laksana pengawasan nasional.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm">
-                            <span class="text-[10px] text-outline uppercase font-semibold">Ketua Komite BPOM</span>
-                            <p class="font-headline text-sm font-bold text-on-surface mt-1">Apt. Hendra Kurniawan, M.Farm</p>
-                            <span class="text-xs text-on-surface-variant">Direktorat Registrasi Obat</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm">
-                            <span class="text-[10px] text-outline uppercase font-semibold">Sekretaris Komite</span>
-                            <p class="font-headline text-sm font-bold text-on-surface mt-1">Nurul Hidayati, S.Si, M.Epid</p>
-                            <span class="text-xs text-on-surface-variant">Biro Hukum & Organisasi</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm">
-                            <span class="text-[10px] text-outline uppercase font-semibold">SK Penetapan</span>
-                            <p class="font-headline text-sm font-bold text-on-surface mt-1">Kep-BPOM 341/KOM-INAKI/2025</p>
-                            <span class="text-xs text-on-surface-variant">Tanggal: 25 November 2025</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-headline text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 text-center w-14 font-bold">No.</th>
+                            <th class="py-3.5 px-4 font-bold">Nama Cabang</th>
+                            <th class="py-3.5 px-4 font-bold">Nomor SK</th>
+                            <th class="py-3.5 px-4 font-bold">Tanggal SK</th>
+                            <th class="py-3.5 px-4 font-bold">Tanggal Pengukuhan</th>
+                            <th class="py-3.5 px-4 font-bold">Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        @foreach($cabangList as $cabang)
+                            <tr class="hover:bg-blue-50/40 transition-colors">
+                                <td class="py-3.5 px-4 text-center font-semibold text-slate-500">{{ $cabang['no'] }}</td>
+                                <td class="py-3.5 px-4 font-semibold text-slate-900">{{ $cabang['nama'] }}</td>
+                                <td class="py-3.5 px-4 font-mono text-xs sm:text-sm text-slate-700 whitespace-nowrap">{{ $cabang['sk'] }}</td>
+                                <td class="py-3.5 px-4 whitespace-nowrap">{{ $cabang['tgl_sk'] }}</td>
+                                <td class="py-3.5 px-4 whitespace-nowrap">{{ $cabang['tgl_pengukuhan'] }}</td>
+                                <td class="py-3.5 px-4 text-slate-400">{{ $cabang['ket'] }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

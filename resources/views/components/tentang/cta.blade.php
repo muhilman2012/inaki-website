@@ -22,7 +22,7 @@
                     </a>
                 </div>
                 <!-- Kanal Resmi Media Sosial -->
-                <div class="flex items-center gap-3 text-xs text-white/90 pt-1">
+                <div class="flex flex-wrap items-center gap-3 text-xs text-white/90 pt-1">
                     <span class="text-[11px] font-medium text-white/70">Kanal Resmi:</span>
                     <a href="https://www.instagram.com/humas.inaki/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1 font-semibold text-white/90 hover:underline">
                         <span>Instagram (@humas.inaki)</span>
@@ -30,6 +30,10 @@
                     <span class="text-white/40">•</span>
                     <a href="https://www.facebook.com/HumasLANRI" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1 font-semibold text-white/90 hover:underline">
                         <span>Facebook (Humas LAN RI)</span>
+                    </a>
+                    <span class="text-white/40">•</span>
+                    <a href="https://www.youtube.com/@IkatanNasionalAnalisKebijakan" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1 font-semibold text-white/90 hover:underline">
+                        <span>YouTube (INAKI)</span>
                     </a>
                 </div>
             </div>

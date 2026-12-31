@@ -21,14 +21,14 @@
                         <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
                     </svg>
                     <span class="font-medium">Hotline:</span>
-                    <a href="tel:+62213868201" class="hover:text-blue-600 transition-colors">+62 21 386 8201</a>
+                    <a href="tel:+6281120250704" class="hover:text-blue-600 transition-colors">0811 2025 0704</a>
                 </div>
                 <div class="flex items-center space-x-1.5">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-blue-600 shrink-0">
                         <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
                         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                     </svg>
-                    <a href="mailto:sekretariat@inaki.or.id" class="hover:text-blue-600 transition-colors">sekretariat@inaki.or.id</a>
+                    <a href="mailto:info@inaki.or.id" class="hover:text-blue-600 transition-colors">info@inaki.or.id</a>
                 </div>
             </div>
         </div>
@@ -60,6 +60,7 @@
             </a>
 
             <!-- Publikasi -->
+            <a href="{{ route('berita.index') }}" class="px-5 py-2.5 rounded-xl font-display font-semibold text-sm transition-all {{ request()->is('berita*') ? 'text-blue-600 bg-white shadow-sm border border-slate-200/60' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60' }}">Berita</a>
             <a href="{{ url('/publikasi') }}" class="px-5 py-2.5 rounded-xl font-display font-semibold text-sm transition-all {{ request()->is('publikasi*') ? 'text-blue-600 bg-white shadow-sm border border-slate-200/60' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60' }}">
                 Publikasi
             </a>
@@ -107,6 +108,7 @@
         <a href="{{ url('/tentang-kami') }}" class="block px-4 py-2.5 rounded-xl font-display font-semibold text-sm {{ request()->is('tentang-kami*') ? 'text-blue-600 bg-blue-50 border border-blue-100' : 'text-slate-600 hover:bg-slate-50' }}">
             Tentang Kami
         </a>
+        <a href="{{ route('berita.index') }}" class="block px-4 py-2.5 rounded-xl font-display font-semibold text-sm {{ request()->is('berita*') ? 'text-blue-600 bg-blue-50 border border-blue-100' : 'text-slate-600 hover:bg-slate-50' }}">Berita</a>
         <a href="{{ url('/publikasi') }}" class="block px-4 py-2.5 rounded-xl font-display font-semibold text-sm {{ request()->is('publikasi*') ? 'text-blue-600 bg-blue-50 border border-blue-100' : 'text-slate-600 hover:bg-slate-50' }}">
             Publikasi
         </a>
