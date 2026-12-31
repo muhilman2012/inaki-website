@@ -110,11 +110,24 @@ class MemberRegistrationTest extends TestCase
 
         $response->assertRedirect(route('keanggotaan.sukses', ['code' => $member->registration_code]));
 
-        $url = route('admin.anggota.dokumen', [$member->id, 'sk']);
+        $this->assertNotEmpty($member->uuid);
+
+        $url = route('admin.anggota.dokumen', [$member, 'sk']);
+        $this->assertStringContainsString($member->uuid, $url);
         $this->get($url)->assertRedirect(route('admin.login'));
 
-        $this->actingAs(User::factory()->create(['role' => 'admin', 'is_active' => true]))
+        $adminUser = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $this->actingAs($adminUser)
             ->get($url)->assertDownload();
+
+        $this->actingAs($adminUser)
+            ->get(route('admin.anggota.dokumen', [$member, 'sk', 'preview' => 1]))
+            ->assertStatus(200)
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        $this->actingAs($adminUser)
+            ->get(route('admin.anggota.dokumen', [$member, 'foto', 'download' => 1]))
+            ->assertDownload();
 
     }
 
@@ -195,8 +208,11 @@ class MemberRegistrationTest extends TestCase
             ->assertSee('ANDI WIJAYA')
             ->assertSee('REG-202610-8888');
 
-        // Detail permohonan anggota admin
+        // Detail permohonan anggota admin menggunakan UUID (ID numerik ditolak 404)
         $this->actingAs($admin)->get("/admin/anggota/{$member->id}")
+            ->assertStatus(404);
+
+        $this->actingAs($admin)->get("/admin/anggota/{$member->uuid}")
             ->assertStatus(200)
             ->assertSee('ANDI WIJAYA')
             ->assertSee('Pratinjau KTA Digital INAKI')
@@ -241,7 +257,7 @@ class MemberRegistrationTest extends TestCase
             'status' => 'pending',
         ]);
 
-        $response = $this->actingAs($admin)->post("/admin/anggota/{$member->id}/verifikasi", [
+        $response = $this->actingAs($admin)->post("/admin/anggota/{$member->uuid}/verifikasi", [
             'custom_kta' => 'KTA-INAKI-2026-9999',
             'catatan_verifikasi' => 'Berkas lengkap dan pembayaran tervalidasi.',
         ]);
@@ -291,7 +307,7 @@ class MemberRegistrationTest extends TestCase
             'status' => 'pending',
         ]);
 
-        $response = $this->actingAs($admin)->post("/admin/anggota/{$member->id}/tolak", [
+        $response = $this->actingAs($admin)->post("/admin/anggota/{$member->uuid}/tolak", [
             'alasan_penolakan' => 'Bukti transfer nominal tidak sesuai Rp 150.000.',
         ]);
 

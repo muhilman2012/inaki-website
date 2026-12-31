@@ -21,7 +21,7 @@
         <div class="flex items-start sm:items-center gap-4">
             <div class="w-16 h-20 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shrink-0 shadow-xs">
                 @if($member->file_foto && \Illuminate\Support\Facades\Storage::disk('local')->exists($member->file_foto))
-                    <img src="{{ route('admin.anggota.dokumen', [$member->id, 'foto']) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
+                    <img src="{{ route('admin.anggota.dokumen', [$member, 'foto']) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
                 @else
                     <div class="w-full h-full flex items-center justify-center text-slate-400">
                         <span class="material-symbols-outlined text-[32px]">person</span>
@@ -68,7 +68,7 @@
             @endif
 
             @if(!$member->isPending())
-                <form action="{{ route('admin.anggota.kembalikan', $member->id) }}" method="POST" onsubmit="return confirm('Kembalikan status pendaftaran ke Menunggu Verifikasi?')">
+                <form action="{{ route('admin.anggota.kembalikan', $member) }}" method="POST" onsubmit="return confirm('Kembalikan status pendaftaran ke Menunggu Verifikasi?')">
                     @csrf
                     <button type="submit" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition border border-slate-200 cursor-pointer">
                         Kembalikan ke Pending
@@ -219,7 +219,7 @@
             <!-- KTA Digital Interactive Preview Card -->
             @php
                 $memberPhotoUrl = ($member->file_foto && \Illuminate\Support\Facades\Storage::disk('local')->exists($member->file_foto))
-                    ? route('admin.anggota.dokumen', [$member->id, 'foto'])
+                    ? route('admin.anggota.dokumen', [$member, 'foto'])
                     : null;
                 $memberKtaNumber = $member->nomor_kta ?? '0725XXXXXX';
                 $memberValidUntil = ($member->verified_at ?? now())->copy()->addYears(3)->translatedFormat('M Y');
@@ -307,7 +307,32 @@
             </div>
 
             <!-- Uploaded Files Review Card -->
-            <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
+            @php
+                $docItems = [
+                    'sk' => [
+                        'title' => 'SK Jabatan JFAK / Profesi',
+                        'file' => $member->file_sk,
+                        'isPdf' => $member->file_sk && str_ends_with(strtolower($member->file_sk), '.pdf'),
+                        'previewUrl' => $member->file_sk ? route('admin.anggota.dokumen', [$member, 'sk', 'preview' => 1]) : null,
+                        'downloadUrl' => $member->file_sk ? route('admin.anggota.dokumen', [$member, 'sk', 'download' => 1]) : null,
+                    ],
+                    'tf' => [
+                        'title' => 'Bukti Transfer Rp 150.000',
+                        'file' => $member->file_tf,
+                        'isPdf' => $member->file_tf && str_ends_with(strtolower($member->file_tf), '.pdf'),
+                        'previewUrl' => $member->file_tf ? route('admin.anggota.dokumen', [$member, 'tf', 'preview' => 1]) : null,
+                        'downloadUrl' => $member->file_tf ? route('admin.anggota.dokumen', [$member, 'tf', 'download' => 1]) : null,
+                    ],
+                    'foto' => [
+                        'title' => 'Pas Foto 3×4 Asli',
+                        'file' => $member->file_foto,
+                        'isPdf' => $member->file_foto && str_ends_with(strtolower($member->file_foto), '.pdf'),
+                        'previewUrl' => $member->file_foto ? route('admin.anggota.dokumen', [$member, 'foto', 'preview' => 1]) : null,
+                        'downloadUrl' => $member->file_foto ? route('admin.anggota.dokumen', [$member, 'foto', 'download' => 1]) : null,
+                    ],
+                ];
+            @endphp
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4" x-data="{ activeDoc: null }">
                 <h3 class="text-base font-bold text-slate-900 font-headline flex items-center gap-2 border-b border-slate-100 pb-3">
                     <span class="material-symbols-outlined text-amber-600 text-[20px]">folder_open</span>
                     <span>4. Berkas Persyaratan Terunggah</span>
@@ -326,14 +351,20 @@
                                 <p class="text-[11px] text-slate-500 truncate font-mono">{{ basename($member->file_sk) }}</p>
                             </div>
                         </div>
-                        @if($member->file_sk)
-                            <a 
-                                href="{{ route('admin.anggota.dokumen', [$member->id, 'sk']) }}"
-                                target="_blank" 
-                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-2xs"
+                        @if($docItems['sk']['previewUrl'])
+                            <button
+                                type="button"
+                                @click="activeDoc = {{ \Illuminate\Support\Js::from([
+                                    'title' => $docItems['sk']['title'],
+                                    'filename' => basename($member->file_sk),
+                                    'isPdf' => $docItems['sk']['isPdf'],
+                                    'previewUrl' => $docItems['sk']['previewUrl'],
+                                    'downloadUrl' => $docItems['sk']['downloadUrl'],
+                                ]) }}"
+                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-sm cursor-pointer"
                             >
                                 Periksa SK
-                            </a>
+                            </button>
                         @endif
                     </div>
 
@@ -348,14 +379,20 @@
                                 <p class="text-[11px] text-emerald-700 font-semibold font-mono">BNI Rek: 8881146255</p>
                             </div>
                         </div>
-                        @if($member->file_tf)
-                            <a 
-                                href="{{ route('admin.anggota.dokumen', [$member->id, 'tf']) }}"
-                                target="_blank" 
-                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-emerald-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-2xs"
+                        @if($docItems['tf']['previewUrl'])
+                            <button
+                                type="button"
+                                @click="activeDoc = {{ \Illuminate\Support\Js::from([
+                                    'title' => $docItems['tf']['title'],
+                                    'filename' => basename($member->file_tf),
+                                    'isPdf' => $docItems['tf']['isPdf'],
+                                    'previewUrl' => $docItems['tf']['previewUrl'],
+                                    'downloadUrl' => $docItems['tf']['downloadUrl'],
+                                ]) }}"
+                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-emerald-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-sm cursor-pointer"
                             >
                                 Cek Transfer
-                            </a>
+                            </button>
                         @endif
                     </div>
 
@@ -366,22 +403,81 @@
                                 <span class="material-symbols-outlined text-[20px]">account_box</span>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-xs font-bold text-slate-900">Pas Foto 3x4 Asli</p>
+                                <p class="text-xs font-bold text-slate-900">Pas Foto 3×4 Asli</p>
                                 <p class="text-[11px] text-slate-500 truncate font-mono">{{ basename($member->file_foto) }}</p>
                             </div>
                         </div>
-                        @if($member->file_foto)
-                            <a 
-                                href="{{ route('admin.anggota.dokumen', [$member->id, 'foto']) }}"
-                                target="_blank" 
-                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-purple-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-2xs"
+                        @if($docItems['foto']['previewUrl'])
+                            <button
+                                type="button"
+                                @click="activeDoc = {{ \Illuminate\Support\Js::from([
+                                    'title' => $docItems['foto']['title'],
+                                    'filename' => basename($member->file_foto),
+                                    'isPdf' => $docItems['foto']['isPdf'],
+                                    'previewUrl' => $docItems['foto']['previewUrl'],
+                                    'downloadUrl' => $docItems['foto']['downloadUrl'],
+                                ]) }}"
+                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-purple-700 border border-slate-200 text-xs font-semibold shrink-0 transition shadow-sm cursor-pointer"
                             >
                                 Lihat Foto
-                            </a>
+                            </button>
                         @endif
                     </div>
 
                 </div>
+
+                <!-- Modal Pratinjau Berkas Persyaratan (+ Tombol Download) -->
+                <template x-teleport="body">
+                    <div x-show="activeDoc !== null"
+                         x-cloak
+                         @keydown.escape.window="activeDoc = null"
+                         @click.self="activeDoc = null"
+                         class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+                        <div class="relative max-w-4xl w-full bg-white rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col gap-4 max-h-[92vh]">
+                            <!-- Modal Header -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                                <div class="min-w-0">
+                                    <h4 class="font-headline text-sm sm:text-base font-bold text-slate-900 truncate" x-text="activeDoc?.title"></h4>
+                                    <p class="text-[11px] text-slate-500 font-mono truncate" x-text="activeDoc?.filename"></p>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <a :href="activeDoc?.downloadUrl"
+                                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm">
+                                        <span class="material-symbols-outlined text-[16px]">download</span>
+                                        <span>Unduh Berkas</span>
+                                    </a>
+                                    <a :href="activeDoc?.previewUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       title="Buka di Tab Baru"
+                                       class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                        <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                                    </a>
+                                    <button type="button"
+                                            @click="activeDoc = null"
+                                            aria-label="Tutup Pratinjau Berkas"
+                                            class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                                        <span class="material-symbols-outlined text-[20px]">close</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Modal Preview Body -->
+                            <div class="flex-1 overflow-auto rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center min-h-[300px]">
+                                <template x-if="activeDoc && activeDoc.isPdf">
+                                    <iframe :src="activeDoc.previewUrl"
+                                            class="w-full h-[72vh] rounded-xl bg-white"
+                                            title="Pratinjau Dokumen PDF"></iframe>
+                                </template>
+                                <template x-if="activeDoc && !activeDoc.isPdf">
+                                    <img :src="activeDoc.previewUrl"
+                                         :alt="activeDoc.title"
+                                         class="max-w-full max-h-[72vh] object-contain p-3 rounded-xl">
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
             </div>
 
             <!-- Action Panel: Verifikasi / Tolak Permohonan -->
@@ -392,7 +488,7 @@
                 </h3>
 
                 <!-- FORM SETUJUI / VERIFIKASI -->
-                <form action="{{ route('admin.anggota.verifikasi', $member->id) }}" method="POST" class="space-y-4">
+                <form action="{{ route('admin.anggota.verifikasi', $member) }}" method="POST" class="space-y-4">
                     @csrf
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">
@@ -430,7 +526,7 @@
                 <!-- FORM TOLAK DENGAN ALASAN -->
                 @if(!$member->isRejected())
                     <div class="pt-4 border-t border-slate-100">
-                        <form action="{{ route('admin.anggota.tolak', $member->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menolak permohonan keanggotaan ini?')">
+                        <form action="{{ route('admin.anggota.tolak', $member) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menolak permohonan keanggotaan ini?')">
                             @csrf
                             <div class="mb-3">
                                 <label class="block text-xs font-bold text-rose-700 mb-1">

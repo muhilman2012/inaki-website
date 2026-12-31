@@ -125,12 +125,16 @@ Route::prefix('admin')->group(function () {
 
         // Manajemen & Verifikasi Keanggotaan
         Route::get('/anggota', [MemberVerificationController::class, 'index'])->name('admin.anggota');
-        Route::get('/anggota/{id}', [MemberVerificationController::class, 'show'])->name('admin.anggota.detail');
-        Route::get('/anggota/{id}/dokumen/{kind}', [MemberVerificationController::class, 'document'])
-            ->whereNumber('id')->where('kind', 'sk|tf|foto')->name('admin.anggota.dokumen');
-        Route::post('/anggota/{id}/verifikasi', [MemberVerificationController::class, 'verify'])->name('admin.anggota.verifikasi');
-        Route::post('/anggota/{id}/tolak', [MemberVerificationController::class, 'reject'])->name('admin.anggota.tolak');
-        Route::post('/anggota/{id}/kembalikan', [MemberVerificationController::class, 'revert'])->name('admin.anggota.kembalikan');
+        Route::get('/anggota/{member}', [MemberVerificationController::class, 'show'])
+            ->whereUuid('member')->name('admin.anggota.detail');
+        Route::get('/anggota/{member}/dokumen/{kind}', [MemberVerificationController::class, 'document'])
+            ->whereUuid('member')->where('kind', 'sk|tf|foto')->name('admin.anggota.dokumen');
+        Route::post('/anggota/{member}/verifikasi', [MemberVerificationController::class, 'verify'])
+            ->whereUuid('member')->name('admin.anggota.verifikasi');
+        Route::post('/anggota/{member}/tolak', [MemberVerificationController::class, 'reject'])
+            ->whereUuid('member')->name('admin.anggota.tolak');
+        Route::post('/anggota/{member}/kembalikan', [MemberVerificationController::class, 'revert'])
+            ->whereUuid('member')->name('admin.anggota.kembalikan');
 
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
     });

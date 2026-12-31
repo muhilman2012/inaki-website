@@ -5,10 +5,25 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Member extends Model
 {
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $member): void {
+            if (blank($member->uuid)) {
+                $member->uuid = (string) Str::uuid();
+            }
+        });
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
 
     protected $fillable = [
         'registration_code',
@@ -79,17 +94,17 @@ class Member extends Model
      */
     public function getFotoUrlAttribute(): string
     {
-        return $this->file_foto ? route('admin.anggota.dokumen', [$this->id, 'foto']) : asset('images/icons/avatar-placeholder.png');
+        return $this->file_foto ? route('admin.anggota.dokumen', [$this, 'foto']) : asset('images/icons/avatar-placeholder.png');
     }
 
     public function getSkUrlAttribute(): string
     {
-        return $this->file_sk ? route('admin.anggota.dokumen', [$this->id, 'sk']) : '#';
+        return $this->file_sk ? route('admin.anggota.dokumen', [$this, 'sk']) : '#';
     }
 
     public function getTfUrlAttribute(): string
     {
-        return $this->file_tf ? route('admin.anggota.dokumen', [$this->id, 'tf']) : '#';
+        return $this->file_tf ? route('admin.anggota.dokumen', [$this, 'tf']) : '#';
     }
 
     /**

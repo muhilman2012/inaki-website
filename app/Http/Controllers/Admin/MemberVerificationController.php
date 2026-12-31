@@ -60,22 +60,34 @@ class MemberVerificationController extends Controller
     /**
      * Tampilkan detail verifikasi satu calon anggota.
      */
-    public function show(int $id): View
+    public function show(Member $member): View
     {
-        $member = Member::with('verifier')->findOrFail($id);
+        $member->load('verifier');
 
         return view('admin.anggota-detail', compact('member'));
     }
 
-    public function document(int $id, string $kind): BinaryFileResponse
+    public function document(Request $request, Member $member, string $kind): BinaryFileResponse
     {
-        $file = Member::findOrFail($id)->{"file_{$kind}"};
+        $file = $member->{"file_{$kind}"};
         abort_unless($file && preg_match('#^members/'.preg_quote($kind, '#').'/[A-Za-z0-9_-]+\.(pdf|jpg|jpeg|png)$#iD', $file), 404);
 
         $path = Storage::disk('local')->path($file);
         abort_unless(is_file($path), 404);
 
-        $headers = ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff'];
+        $headers = [
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+            'X-Frame-Options' => 'SAMEORIGIN',
+        ];
+
+        if ($request->boolean('download')) {
+            return response()->download($path, basename($file), $headers);
+        }
+
+        if ($request->boolean('preview')) {
+            return response()->file($path, $headers);
+        }
 
         return $kind === 'foto' ? response()->file($path, $headers) : response()->download($path, null, $headers);
     }
@@ -83,10 +95,8 @@ class MemberVerificationController extends Controller
     /**
      * Setujui pendaftaran dan terbitkan Nomor KTA Digital.
      */
-    public function verify(Request $request, int $id): RedirectResponse
+    public function verify(Request $request, Member $member): RedirectResponse
     {
-        $member = Member::findOrFail($id);
-
         $data = $request->validate([
             'custom_kta' => ['nullable', 'string', 'max:100', Rule::unique('members', 'nomor_kta')->ignore($member)],
             'catatan_verifikasi' => ['nullable', 'string', 'max:500'],
@@ -109,15 +119,13 @@ class MemberVerificationController extends Controller
     /**
      * Tolak pendaftaran keanggotaan dengan alasan catatan.
      */
-    public function reject(Request $request, int $id): RedirectResponse
+    public function reject(Request $request, Member $member): RedirectResponse
     {
         $request->validate([
             'alasan_penolakan' => ['required', 'string', 'max:500'],
         ], [
             'alasan_penolakan.required' => 'Wajib memberikan alasan penolakan berkas calon anggota.',
         ]);
-
-        $member = Member::findOrFail($id);
 
         $member->update([
             'status' => 'rejected',
@@ -133,10 +141,8 @@ class MemberVerificationController extends Controller
     /**
      * Kembalikan status ke Menunggu Verifikasi (Pending).
      */
-    public function revert(int $id): RedirectResponse
+    public function revert(Member $member): RedirectResponse
     {
-        $member = Member::findOrFail($id);
-
         $member->update([
             'status' => 'pending',
             'verified_at' => null,

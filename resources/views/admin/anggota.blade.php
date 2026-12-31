@@ -146,13 +146,13 @@
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
                                         @if($member->file_foto && \Illuminate\Support\Facades\Storage::disk('local')->exists($member->file_foto))
-                                            <img src="{{ route('admin.anggota.dokumen', [$member->id, 'foto']) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
+                                            <img src="{{ route('admin.anggota.dokumen', [$member, 'foto']) }}" alt="{{ $member->nama }}" class="w-full h-full object-cover">
                                         @else
                                             <span class="material-symbols-outlined text-[20px] text-slate-400">person</span>
                                         @endif
                                     </div>
                                     <div class="min-w-0">
-                                        <a href="{{ route('admin.anggota.detail', $member->id) }}" class="font-bold text-slate-900 hover:text-blue-600 transition text-xs sm:text-sm block truncate">
+                                        <a href="{{ route('admin.anggota.detail', $member) }}" class="font-bold text-slate-900 hover:text-blue-600 transition text-xs sm:text-sm block truncate">
                                             {{ $member->nama }}
                                         </a>
                                         <p class="text-[11px] text-slate-500 font-mono mt-0.5">
@@ -215,7 +215,7 @@
                             <td class="py-4 px-5 text-right">
                                 <div class="inline-flex items-center gap-1">
                                     <a 
-                                        href="{{ route('admin.anggota.detail', $member->id) }}" 
+                                        href="{{ route('admin.anggota.detail', $member) }}" 
                                         class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition shadow-2xs cursor-pointer"
                                     >
                                         <span>Periksa</span>
