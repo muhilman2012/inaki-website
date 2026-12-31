@@ -10,12 +10,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('members', function (Blueprint $table) {
-            $table->uuid('uuid')->nullable()->unique()->after('id');
-        });
+        if (! Schema::hasColumn('members', 'uuid')) {
+            Schema::table('members', function (Blueprint $table) {
+                $table->uuid('uuid')->nullable()->unique()->after('id');
+            });
+        }
 
         DB::table('members')
             ->whereNull('uuid')
+            ->orWhere('uuid', '')
             ->orderBy('id')
             ->chunkById(100, function ($members) {
                 foreach ($members as $member) {
@@ -32,9 +35,11 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('members', function (Blueprint $table) {
-            $table->dropUnique(['uuid']);
-            $table->dropColumn('uuid');
-        });
+        if (Schema::hasColumn('members', 'uuid')) {
+            Schema::table('members', function (Blueprint $table) {
+                $table->dropUnique(['uuid']);
+                $table->dropColumn('uuid');
+            });
+        }
     }
 };

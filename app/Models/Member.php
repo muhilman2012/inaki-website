@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class Member extends Model
@@ -14,7 +15,7 @@ class Member extends Model
     protected static function booted(): void
     {
         static::creating(function (self $member): void {
-            if (blank($member->uuid)) {
+            if (blank($member->uuid) && Schema::hasColumn($member->getTable(), 'uuid')) {
                 $member->uuid = (string) Str::uuid();
             }
         });
@@ -23,6 +24,59 @@ class Member extends Model
     public function getRouteKeyName(): string
     {
         return 'uuid';
+    }
+
+    public function getRouteKey(): mixed
+    {
+        $uuid = $this->getAttribute('uuid');
+        if (filled($uuid)) {
+            return $uuid;
+        }
+
+        if ($this->exists && array_key_exists('uuid', $this->attributes)) {
+            $generated = (string) Str::uuid();
+            static::whereKey($this->getKey())->update(['uuid' => $generated]);
+            $this->setAttribute('uuid', $generated);
+
+            return $generated;
+        }
+
+        if ($this->exists && $this->getKey()) {
+            return self::fallbackUuidForId((int) $this->getKey());
+        }
+
+        return null;
+    }
+
+    public function resolveRouteBinding($value, $field = null): ?self
+    {
+        $column = $field ?? $this->getRouteKeyName();
+
+        if ($column !== 'uuid' || Schema::hasColumn($this->getTable(), 'uuid')) {
+            return $this->where($column, $value)->first();
+        }
+
+        foreach (static::query()->select('id')->cursor() as $row) {
+            if (hash_equals(self::fallbackUuidForId((int) $row->id), (string) $value)) {
+                return static::find($row->id);
+            }
+        }
+
+        return null;
+    }
+
+    public static function fallbackUuidForId(int $id): string
+    {
+        $hex = substr(hash_hmac('sha256', 'inaki-member:'.$id, (string) config('app.key')), 0, 32);
+
+        return sprintf(
+            '%s-%s-4%s-a%s-%s',
+            substr($hex, 0, 8),
+            substr($hex, 8, 4),
+            substr($hex, 13, 3),
+            substr($hex, 17, 3),
+            substr($hex, 20, 12)
+        );
     }
 
     protected $fillable = [

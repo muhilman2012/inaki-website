@@ -212,6 +212,10 @@ class MemberRegistrationTest extends TestCase
         $this->actingAs($admin)->get("/admin/anggota/{$member->id}")
             ->assertStatus(404);
 
+        $fallbackUuid = Member::fallbackUuidForId($member->id);
+        $this->assertTrue(\Illuminate\Support\Str::isUuid($fallbackUuid));
+        $this->assertStringContainsString($fallbackUuid, route('admin.anggota.dokumen', [$fallbackUuid, 'foto']));
+
         $this->actingAs($admin)->get("/admin/anggota/{$member->uuid}")
             ->assertStatus(200)
             ->assertSee('ANDI WIJAYA')
