@@ -11,6 +11,8 @@
         <div class="rounded-2xl bg-white border border-slate-200/80 p-4 sm:p-6 lg:p-8 shadow-sm">
             <div class="relative group cursor-zoom-in" @click="zoomOpen = true" role="button" tabindex="0" @keydown.enter.prevent="zoomOpen = true" aria-label="Perbesar Bagan Struktur Organisasi INAKI">
                 <img src="{{ asset('images/struktur-organisasi-inaki.jpg') }}"
+                     loading="lazy"
+                     decoding="async"
                      alt="Bagan Struktur Organisasi Ikatan Nasional Analis Kebijakan (INAKI): Dewan Pembina, Dewan Pakar, Ketua Umum, Pengawas Pusat, Bendahara Umum & Wakil, Sekretariat Jenderal & Wakil, 4 Bidang, serta Komisariat / Wilayah / Kabupaten / Kota"
                      class="w-full max-w-5xl mx-auto h-auto rounded-xl object-contain">
                 <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
@@ -35,6 +37,8 @@
                         <span class="material-symbols-outlined text-[20px]">close</span>
                     </button>
                     <img src="{{ asset('images/struktur-organisasi-inaki.jpg') }}"
+                     loading="lazy"
+                     decoding="async"
                          alt="Bagan Struktur Organisasi Ikatan Nasional Analis Kebijakan (INAKI)"
                          class="w-full h-auto max-h-[85vh] object-contain rounded-xl">
                 </div>

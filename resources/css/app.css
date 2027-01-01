@@ -62,3 +62,64 @@ html, body {
         linear-gradient(90deg, rgba(203, 213, 225, 0.45) 1px, transparent 1px);
     background-size: 32px 32px;
 }
+
+/* Preloader Logo & Indeterminate Progress Bar */
+@keyframes inaki-preloader-float {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.95; }
+    50% { transform: translateY(-4px) scale(1.03); opacity: 1; }
+}
+@keyframes inaki-preloader-bar {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(35%); }
+    100% { transform: translateX(130%); }
+}
+@keyframes inaki-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.inaki-preloader-logo {
+    animation: inaki-preloader-float 1.6s ease-in-out infinite;
+}
+.inaki-preloader-bar {
+    animation: inaki-preloader-bar 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Smooth Shimmer Placeholder & Fade-In for Lazy Images */
+img.inaki-lazy-pending {
+    opacity: 0;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: inaki-shimmer 1.4s ease-in-out infinite;
+    transition: opacity 0.45s ease-out;
+}
+img.inaki-lazy-loaded {
+    opacity: 1;
+    animation: none;
+    background: transparent;
+    transition: opacity 0.45s ease-out;
+}
+
+/* Smooth Lazy Reveal for Below-the-Fold Sections */
+.inaki-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+.inaki-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inaki-preloader-logo,
+    .inaki-preloader-bar,
+    img.inaki-lazy-pending {
+        animation: none;
+    }
+    .inaki-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

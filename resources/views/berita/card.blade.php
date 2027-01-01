@@ -1,6 +1,6 @@
 <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
     @if($article->file_path)
-        <img loading="lazy" src="{{ route('berita.cover', $article->slug) }}" alt="" class="aspect-video w-full object-cover">
+        <img loading="lazy" decoding="async" src="{{ route('berita.cover', $article->slug) }}" alt="" class="aspect-video w-full object-cover">
     @endif
     <div class="space-y-2 p-5">
         <time datetime="{{ $article->published_at->toDateString() }}" class="text-sm text-slate-600">{{ $article->published_at->locale('id')->translatedFormat('j F Y') }}</time>

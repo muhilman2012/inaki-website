@@ -46,9 +46,28 @@
     <!-- Vite Styles & Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
+    <noscript><style>#inaki-preloader{display:none!important;}</style></noscript>
 </head>
 <body class="bg-background font-body text-on-surface antialiased">
-    
+    <!-- Preload Screen dengan Logo INAKI -->
+    <div id="inaki-preloader"
+         role="status"
+         aria-live="polite"
+         aria-label="Memuat halaman INAKI"
+         class="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-5 bg-white/95 backdrop-blur-sm transition-opacity duration-500">
+        <img src="{{ asset('images/inaki-icon-text.png') }}"
+             alt="Logo INAKI"
+             fetchpriority="high"
+             decoding="sync"
+             class="h-20 sm:h-24 w-auto object-contain inaki-preloader-logo">
+        <div class="flex flex-col items-center gap-2">
+            <div class="w-40 h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                <div class="w-1/2 h-full rounded-full bg-gradient-to-r from-[#0B4F6C] via-primary to-[#97BC37] inaki-preloader-bar"></div>
+            </div>
+            <span class="text-xs font-medium text-slate-500 tracking-wide">Memuat Portal Resmi INAKI...</span>
+        </div>
+    </div>
+
     {{-- Header & Navbar --}}
     @include('partials.header')
 
@@ -62,5 +81,68 @@
     @include('partials.footer')
 
     @livewireScripts
+
+    <script>
+        (function () {
+            // 1. Preloader Screen dengan safety timeout agar tidak pernah stuck
+            const preloader = document.getElementById('inaki-preloader');
+            const startedAt = Date.now();
+            let hidden = false;
+
+            function hidePreloader() {
+                if (hidden || !preloader) return;
+                hidden = true;
+                const elapsed = Date.now() - startedAt;
+                const delay = Math.max(0, 260 - elapsed);
+                setTimeout(() => {
+                    preloader.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => preloader.remove(), 520);
+                }, delay);
+            }
+
+            if (document.readyState === 'complete') {
+                hidePreloader();
+            } else {
+                window.addEventListener('load', hidePreloader, { once: true });
+                document.addEventListener('DOMContentLoaded', () => {
+                    setTimeout(hidePreloader, 1600);
+                }, { once: true });
+            }
+
+            // 2. Lazy Loading Fade-In + Shimmer untuk gambar & reveal lembut untuk section
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+                    if (img.complete && img.naturalWidth > 0) return;
+                    img.classList.add('inaki-lazy-pending');
+                    const markLoaded = () => {
+                        img.classList.remove('inaki-lazy-pending');
+                        img.classList.add('inaki-lazy-loaded');
+                    };
+                    img.addEventListener('load', markLoaded, { once: true });
+                    img.addEventListener('error', markLoaded, { once: true });
+                });
+
+                if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    const sections = document.querySelectorAll('main section');
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+
+                    sections.forEach((sec, idx) => {
+                        if (idx === 0) return; // Section pertama langsung tampil
+                        const rect = sec.getBoundingClientRect();
+                        if (rect.top < window.innerHeight) return;
+                        sec.classList.add('inaki-reveal');
+                        observer.observe(sec);
+                    });
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

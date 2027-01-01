@@ -113,7 +113,7 @@
         <!-- Card C: Logo Philosophy (Span 6) -->
         <div class="md:col-span-6 rounded-2xl bg-surface-container-lowest p-6 shadow-sm flex flex-col sm:flex-row gap-4 items-center">
             <div class="w-24 h-24 rounded-2xl bg-surface-container-low flex flex-col items-center justify-center p-2 shrink-0">
-                <img src="{{ asset('images/lambang-filosofi.png') }}" alt="Lambang Resmi INAKI" class="w-20 h-20 object-contain"
+                <img src="{{ asset('images/lambang-filosofi.png') }}" alt="Lambang Resmi INAKI" loading="lazy" decoding="async" class="w-20 h-20 object-contain"
                      onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCysPbjfbziWPSP1Xi_XPl2MW-ceTSihbIsG4KBCTrxP5JkpFFi2Xua0vCvQC3eJ53Uh54xuQ5tya9_IfVH1yBBH1UprjBw5T3uQuxeUjiYgmf2cqWxFciDTBlNXtXp9B48fUJybWhTeADFsQ7gSEAT14odv1e9jUlpu13CROaXbGJaSKE4ZLkgtJPAGXiOMvV_XZjZsaZKRQWuJ6KnNwREW-DkJG7bbsAt6JKFUmLNmCSODWhmf-bf90lHGBpgu4RqvDg'">
             </div>
             <div class="flex flex-col gap-1 text-center sm:text-left">

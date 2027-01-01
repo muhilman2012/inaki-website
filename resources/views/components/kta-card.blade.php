@@ -18,14 +18,14 @@
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
             <div class="absolute -left-10 top-1/2 w-[130%] h-10 bg-white/60 -rotate-6 blur-xs"></div>
             <div class="absolute -left-10 top-[68%] w-[130%] h-8 bg-slate-300/25 rotate-3 blur-xs"></div>
-            <img src="{{ asset('images/lambang-filosofi.png') }}" alt="" aria-hidden="true"
+            <img src="{{ asset('images/lambang-filosofi.png') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                  class="absolute left-[54%] top-[58%] -translate-x-1/2 -translate-y-1/2 {{ $isLg ? 'w-48 h-48' : 'w-36 h-36' }} object-contain opacity-[0.18]">
         </div>
 
         <!-- Top Header: Stacked Logo Left + Lime-Green Rounded-BL Banner Right -->
         <div class="flex items-start justify-between relative z-10">
             <div class="{{ $isLg ? 'pl-3.5 pr-2 pt-2.5 pb-1' : 'pl-2.5 pr-1.5 pt-2 pb-1' }} flex items-center justify-center shrink-0">
-                <img src="{{ asset('images/inaki-icon-text.png') }}" alt="Logo INAKI" class="{{ $isLg ? 'h-12 sm:h-14' : 'h-10' }} w-auto object-contain">
+                <img src="{{ asset('images/inaki-icon-text.png') }}" alt="Logo INAKI" loading="lazy" decoding="async" class="{{ $isLg ? 'h-12 sm:h-14' : 'h-10' }} w-auto object-contain">
             </div>
             <div class="flex-1 {{ $isLg ? 'ml-2 rounded-bl-[22px] px-3 py-2.5' : 'ml-1 rounded-bl-[16px] px-2 py-2' }} bg-[#97BC37] flex flex-col items-center justify-center text-center leading-[1.2]">
                 <p class="{{ $isLg ? 'text-[11px] sm:text-xs' : 'text-[8.5px]' }} font-extrabold text-[#0B4F6C] tracking-wide uppercase">KARTU TANDA ANGGOTA</p>
@@ -44,7 +44,7 @@
             <div class="flex flex-col items-center shrink-0">
                 <div class="{{ $isLg ? 'w-[74px] h-[94px] sm:w-[86px] sm:h-[108px]' : 'w-[54px] h-[68px]' }} bg-white border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative">
                     @if($photoUrl)
-                        <img src="{{ $photoUrl }}" alt="Pas Foto {{ $name }}" class="w-full h-full object-cover object-top">
+                        <img src="{{ $photoUrl }}" alt="Pas Foto {{ $name }}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                     @else
                         <svg class="{{ $isLg ? 'w-14 h-16' : 'w-10 h-12' }} text-slate-400 mt-auto" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                             <circle cx="32" cy="22" r="12" />
@@ -67,7 +67,7 @@
         <!-- Soft Diagonal Satin Waves + Centered Translucent Logo Watermark -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
             <div class="absolute -left-10 top-1/2 w-[130%] h-10 bg-white/60 -rotate-6 blur-xs"></div>
-            <img src="{{ asset('images/lambang-filosofi.png') }}" alt="" aria-hidden="true"
+            <img src="{{ asset('images/lambang-filosofi.png') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                  class="absolute left-[38%] top-[46%] -translate-x-1/2 -translate-y-1/2 {{ $isLg ? 'w-48 h-48' : 'w-36 h-36' }} object-contain opacity-[0.18]">
         </div>
 
@@ -78,7 +78,7 @@
                     SPIRIT &nbsp;INAKI
                 </p>
             </div>
-            <img src="{{ asset('images/inaki-icon-text.png') }}" alt="Logo INAKI" class="{{ $isLg ? 'h-10 sm:h-11' : 'h-8' }} w-auto object-contain shrink-0">
+            <img src="{{ asset('images/inaki-icon-text.png') }}" alt="Logo INAKI" loading="lazy" decoding="async" class="{{ $isLg ? 'h-10 sm:h-11' : 'h-8' }} w-auto object-contain shrink-0">
         </div>
 
         <!-- 4 Numbered Spirit Points -->

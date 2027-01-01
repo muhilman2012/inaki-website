@@ -9,7 +9,7 @@
         <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <!-- Logo Display Column -->
             <div class="lg:col-span-4 flex flex-col items-center justify-center p-8 rounded-xl bg-surface-container-low/60 relative">
-                <img alt="Logo Resmi INAKI" class="w-56 sm:w-64 max-w-full h-auto object-contain transition-transform hover:scale-105 duration-300" 
+                <img alt="Logo Resmi INAKI" loading="lazy" decoding="async" class="w-56 sm:w-64 max-w-full h-auto object-contain transition-transform hover:scale-105 duration-300" 
                      src="{{ asset('images/inaki-icon-text.png') }}"
                      onerror="this.src='{{ asset('images/lambang-filosofi.png') }}'">
                 <span class="text-[11px] uppercase tracking-wider text-outline mt-6 font-semibold">Logogram Siluet Bergandengan</span>

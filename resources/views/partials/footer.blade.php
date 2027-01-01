@@ -6,7 +6,7 @@
             
             <!-- Kolom Profil Institusi & Legalitas -->
             <div class="md:col-span-7 flex items-start gap-4">
-                <img src="{{ asset('images/logo-footer.png') }}" alt="Logo INAKI" class="h-12 w-auto object-contain shrink-0 mt-1"
+                <img src="{{ asset('images/logo-footer.png') }}" alt="Logo INAKI" loading="lazy" decoding="async" class="h-12 w-auto object-contain shrink-0 mt-1"
                      onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuD6-y_hu52563tVdzH9HklNaleHU-4Wa1MUhvTZPTw6Ej4ZNtK48vFD8LSCdfX9v-EuZTHns10YK5WFfXfrTBYZbUcOFyA31XAzFg6SW2unW2H6MPhKQ_39bDGDcBkp7gEdLyns12aAkVAoUWwwrRU1Q0L_S_ANUgFZv8juJfOI_Xr92ib1Z1hDcLR1Vzepej2pV0lIs-tu2UnqKJmHsTswKFHUw2kKAKvFv4enGec5MYJQKYobLVyLkQ'">
                 <div class="space-y-2">
                     <h3 class="font-display font-bold text-base text-slate-900">
