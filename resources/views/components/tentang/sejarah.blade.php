@@ -121,7 +121,7 @@
 
                         <!-- Item 4 -->
                         <div class="flex items-start gap-4 relative">
-                            <div class="w-10 h-10 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 z-10 shadow-sm font-headline text-xs font-bold">
+                            <div class="w-10 h-10 rounded-full bg-tertiary text-white flex items-center justify-center shrink-0 z-10 shadow-sm font-headline text-xs font-bold">
                                 04
                             </div>
                             <div class="flex flex-col bg-surface-container-lowest p-3.5 rounded-xl shadow-sm grow">

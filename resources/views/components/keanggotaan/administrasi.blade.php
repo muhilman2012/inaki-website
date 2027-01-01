@@ -22,38 +22,41 @@
 
                 <!-- Card 1: Visual Pratinjau KTA Digital Resmi (Desain Resmi INAKI Tampak Depan & Belakang, Data Dummy) -->
                 <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col group hover:shadow-xl hover:border-blue-300 transition-all duration-300" x-data="{ side: 'depan', previewModal: false }">
-                    <!-- Toggle Tampak Depan / Tampak Belakang + Perbesar -->
-                    <div class="px-4 pt-3 pb-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Desain KTA Digital Resmi</span>
-                        <div class="flex items-center gap-1.5">
-                            <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 text-[10px] font-semibold">
-                                <button type="button" @click="side = 'depan'" :class="side === 'depan' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all">
-                                    Depan
-                                </button>
-                                <button type="button" @click="side = 'belakang'" :class="side === 'belakang' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all">
-                                    Belakang
+                    <!-- Top Visual Block (Fixed equal height on desktop so all 3 cards align) -->
+                    <div class="flex flex-col lg:h-[272px] border-b border-slate-100">
+                        <!-- Toggle Tampak Depan / Tampak Belakang + Perbesar -->
+                        <div class="px-4 pt-3 pb-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Desain KTA Digital Resmi</span>
+                            <div class="flex items-center gap-1.5">
+                                <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 text-[10px] font-semibold">
+                                    <button type="button" @click="side = 'depan'" :class="side === 'depan' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all">
+                                        Depan
+                                    </button>
+                                    <button type="button" @click="side = 'belakang'" :class="side === 'belakang' ? 'bg-white text-[#0B4F6C] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-2 py-0.5 rounded-md transition-all">
+                                        Belakang
+                                    </button>
+                                </div>
+                                <button type="button" @click="previewModal = true" title="Perbesar KTA Depan & Belakang" aria-label="Perbesar Pratinjau KTA" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-[#0B4F6C] hover:border-[#0B4F6C]/40 flex items-center justify-center transition-colors">
+                                    <span class="material-symbols-outlined text-[14px]">zoom_in</span>
                                 </button>
                             </div>
-                            <button type="button" @click="previewModal = true" title="Perbesar KTA Depan & Belakang" aria-label="Perbesar Pratinjau KTA" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-[#0B4F6C] hover:border-[#0B4F6C]/40 flex items-center justify-center transition-colors">
-                                <span class="material-symbols-outlined text-[14px]">zoom_in</span>
-                            </button>
                         </div>
-                    </div>
 
-                    <!-- Visual Widget: Desain KTA Resmi INAKI -->
-                    <div class="p-3.5 bg-slate-100/80 flex items-center justify-center min-h-[220px]">
-                        <div x-show="side === 'depan'" @click="previewModal = true" class="w-full cursor-zoom-in">
-                            <x-kta-card
-                                side="depan"
-                                size="sm"
-                                name="HARRY KOTTER"
-                                number="0725000001"
-                                organization="KEMENTERIAN CONTOH REPUBLIK INDONESIA"
-                                valid-until="Jul 2028"
-                            />
-                        </div>
-                        <div x-show="side === 'belakang'" x-cloak @click="previewModal = true" class="w-full cursor-zoom-in">
-                            <x-kta-card side="belakang" size="sm" />
+                        <!-- Visual Widget: Desain KTA Resmi INAKI -->
+                        <div class="p-3.5 bg-slate-100/80 flex items-center justify-center flex-1 min-h-[220px]">
+                            <div x-show="side === 'depan'" @click="previewModal = true" class="w-full cursor-zoom-in">
+                                <x-kta-card
+                                    side="depan"
+                                    size="sm"
+                                    name="HARRY KOTTER"
+                                    number="0725000001"
+                                    organization="KEMENTERIAN CONTOH REPUBLIK INDONESIA"
+                                    valid-until="Jul 2028"
+                                />
+                            </div>
+                            <div x-show="side === 'belakang'" x-cloak @click="previewModal = true" class="w-full cursor-zoom-in">
+                                <x-kta-card side="belakang" size="sm" />
+                            </div>
                         </div>
                     </div>
 
@@ -120,16 +123,16 @@
                 <!-- Card 2: Alur Verifikasi & Validasi Data -->
                 <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col group hover:shadow-xl hover:border-emerald-300 transition-all duration-300">
                     <!-- Visual Widget: 3-Step Verification Pipeline -->
-                    <div class="p-5 bg-gradient-to-br from-slate-50 via-emerald-50/30 to-slate-50 relative flex flex-col justify-between min-h-[220px] border-b border-slate-100">
-                        <div class="flex items-center justify-between mb-2">
+                    <div class="p-5 bg-gradient-to-br from-slate-50 via-emerald-50/30 to-slate-50 relative flex flex-col min-h-[240px] lg:h-[272px] border-b border-slate-100">
+                        <div class="flex items-center justify-between shrink-0">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
                                 <span class="material-symbols-outlined text-[15px]">verified</span>
                                 <span>Tahapan Verifikasi</span>
                             </span>
                         </div>
 
-                        <!-- 3 Step Flow -->
-                        <div class="space-y-2 my-auto">
+                        <!-- 3 Step Flow (Vertically Centered) -->
+                        <div class="flex-1 flex flex-col justify-center space-y-2.5 pt-2">
                             <!-- Step 1 -->
                             <div class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
                                 <div class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">
@@ -192,7 +195,7 @@
                 <!-- Card 3: Ekosistem Layanan Terpadu Anggota -->
                 <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col group hover:shadow-xl hover:border-indigo-300 transition-all duration-300">
                     <!-- Visual Widget: Integrated Services Matrix -->
-                    <div class="p-5 bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+                    <div class="p-5 bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[240px] lg:h-[272px] border-b border-slate-100">
                         <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-indigo-500/20 pointer-events-none blur-lg"></div>
 
                         <div class="flex items-center justify-between border-b border-white/10 pb-2 relative z-10">
