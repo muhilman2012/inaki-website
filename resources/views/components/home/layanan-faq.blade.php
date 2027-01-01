@@ -15,6 +15,19 @@
                 </p>
             </div>
 
+            <!-- Pemberitahuan Layanan Dalam Pengembangan -->
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 shadow-sm" role="status">
+                <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[18px]">construction</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                    <p class="text-xs sm:text-sm font-bold text-amber-950">Layanan Keanggotaan Masih dalam Tahap Pengembangan</p>
+                    <p class="text-xs text-amber-900/90 leading-relaxed">
+                        Sistem pendaftaran anggota baru, perpanjangan, serta pengecekan status &amp; KTA Digital melalui portal ini saat ini masih dalam tahap pengembangan dan penyempurnaan. Untuk keperluan pendaftaran atau informasi keanggotaan sementara, silakan hubungi layanan Helpdesk INAKI di bagian bawah halaman ini.
+                    </p>
+                </div>
+            </div>
+
             <!-- Tombol Aksi Cepat -->
             <div class="grid grid-cols-2 gap-2">
                 <a href="{{ url('/keanggotaan/daftar') }}" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-primary text-on-primary hover:bg-primary-container shadow-md transition-all text-center group">

@@ -26,6 +26,7 @@ class ExampleTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Perpanjangan');
         $response->assertSee('Masa Berlaku KTA');
+        $response->assertSee('Layanan Keanggotaan Masih dalam Tahap Pengembangan');
         $response->assertSee('from-emerald-600');
         $response->assertSee('novalidate');
         $response->assertSee('Monitoring KTA Digital');
