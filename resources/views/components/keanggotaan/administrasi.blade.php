@@ -15,10 +15,6 @@
                         Standar keanggotaan INAKI dirancang terintegrasi dengan penomoran unik, verifikasi berjenjang, dan akses ke seluruh ekosistem layanan keprofesian analis kebijakan.
                     </p>
                 </div>
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 text-blue-700 text-xs font-semibold shrink-0 shadow-2xs">
-                    <span class="material-symbols-outlined text-[16px] text-blue-600">verified_user</span>
-                    <span>Sistem Autentikasi QR Terintegrasi</span>
-                </span>
             </div>
 
             <!-- Cards Grid: 3 Pilar Utama Administrasi Keanggotaan -->
@@ -50,10 +46,9 @@
                             <x-kta-card
                                 side="depan"
                                 size="sm"
-                                name="BUDI SANTOSO"
+                                name="HARRY KOTTER"
                                 number="0725000001"
                                 organization="KEMENTERIAN CONTOH REPUBLIK INDONESIA"
-                                :photo-url="asset('images/keanggotaan/kta-dummy-photo.jpg')"
                                 valid-until="Jul 2028"
                             />
                         </div>
@@ -86,10 +81,9 @@
                                         <x-kta-card
                                             side="depan"
                                             size="lg"
-                                            name="BUDI SANTOSO"
+                                            name="HARRY KOTTER"
                                             number="0725000001"
                                             organization="KEMENTERIAN CONTOH REPUBLIK INDONESIA"
-                                            :photo-url="asset('images/keanggotaan/kta-dummy-photo.jpg')"
                                             valid-until="Jul 2028"
                                         />
                                     </div>
@@ -132,9 +126,6 @@
                                 <span class="material-symbols-outlined text-[15px]">verified</span>
                                 <span>Tahapan Verifikasi</span>
                             </span>
-                            <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
-                                SLA: 1–3 Hari Kerja
-                            </span>
                         </div>
 
                         <!-- 3 Step Flow -->
@@ -169,7 +160,7 @@
                                     3
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <p class="text-[11px] font-bold text-slate-800 leading-tight">Penerbitan KTA Digital &amp; QR</p>
+                                    <p class="text-[11px] font-bold text-slate-800 leading-tight">Penerbitan KTA Digital</p>
                                     <p class="text-[9.5px] text-slate-500 leading-tight truncate">Nomor resmi KTA-INAKI-YYYY-XXXX</p>
                                 </div>
                                 <span class="material-symbols-outlined text-blue-600 text-[16px] shrink-0">badge</span>

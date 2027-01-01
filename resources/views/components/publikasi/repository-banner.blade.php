@@ -24,7 +24,7 @@
         </h2>
         <!-- Deskripsi Resensi & Jurnal Ilmiah -->
         <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto">
-            Akses eksklusif koleksi <span class="font-medium text-slate-100">Resensi Buku</span> (termasuk referensi dari Bapak Haris Faozan) serta <span class="font-medium text-slate-100">Buku Referensi</span> dan <span class="font-medium text-slate-100">Artikel Jurnal</span> yang dibagikan oleh sesama anggota.
+            Akses eksklusif koleksi <span class="font-medium text-slate-100">Buku Referensi</span> dan <span class="font-medium text-slate-100">Artikel Jurnal</span> yang dibagikan oleh sesama anggota.
         </p>
         <p class="text-xs text-amber-300/80 font-medium max-w-md mx-auto">
             * Layanan repositori digital anggota sedang dalam tahap pengembangan sistem.

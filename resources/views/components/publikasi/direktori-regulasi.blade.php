@@ -185,6 +185,16 @@
                     kategori: 'Peraturan Organisasi',
                     catatan: 'Prosedur dan ketentuan pembentukan kepengurusan cabang kementerian/lembaga dan daerah dengan syarat minimal 30 anggota aktif.',
                     tahun: '2025'
+                },
+                {
+                    instansi: 'INAKI',
+                    nomor: 'Pedoman Kode Etik INAKI',
+                    judul: 'Pedoman Kode Etik dan Perilaku Profesi Analis Kebijakan Ikatan Nasional Analis Kebijakan (INAKI)',
+                    status: 'berlaku',
+                    statusLabel: 'Berlaku Resmi',
+                    kategori: 'Kode Etik Profesi',
+                    catatan: 'Standar nilai dasar, integritas, objektivitas, akuntabilitas, serta norma perilaku profesional bagi seluruh anggota INAKI.',
+                    tahun: '2025'
                 }
             ],
             matchesFilter(item) {
@@ -227,42 +237,47 @@
                         Direktori Regulasi & Kebijakan Jabatan Fungsional
                     </h2>
                     <p class="text-xs sm:text-sm text-on-surface-variant mt-1.5 max-w-3xl leading-relaxed">
-                        Himpunan payung hukum resmi Jabatan Fungsional Analis Kebijakan (JFAK) dari <strong>KemenPAN-RB</strong>, <strong>LAN RI</strong> (Instansi Pembina), <strong>BKN</strong>, serta dokumen <strong>Statuta & Anggaran Dasar / Anggaran Rumah Tangga (AD/ART) INAKI</strong>.
+                        Himpunan payung hukum resmi Jabatan Fungsional Analis Kebijakan (JFAK) dari <strong>KemenPAN-RB</strong>, <strong>LAN RI</strong> (Instansi Pembina), <strong>BKN</strong>, serta dokumen <strong>Statuta, Pedoman Kode Etik, &amp; Anggaran Dasar / Anggaran Rumah Tangga (AD/ART) INAKI</strong>.
                     </p>
                 </div>
             </div>
 
             <!-- Ringkasan Statistik Regulasi -->
             <div class="flex items-center gap-3 shrink-0 w-full md:w-auto justify-end border-t md:border-t-0 pt-4 md:pt-0 border-outline-variant/30">
-                <div class="px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/30 text-center">
-                    <span class="block text-lg font-extrabold text-primary font-headline">18+</span>
-                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Regulasi Terhimpun</span>
-                </div>
-                <div class="px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/30 text-center">
-                    <span class="block text-lg font-extrabold text-emerald-600 font-headline">4</span>
-                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Instansi / Lembaga</span>
-                </div>
+                <button type="button"
+                        @click="regFilter = 'semua'; statusFilter = 'semua'; searchQuery = ''; $refs.daftarRegulasi?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+                        class="px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary hover:bg-blue-50/70 transition-all text-center cursor-pointer group">
+                    <span class="block text-lg font-extrabold text-primary font-headline group-hover:scale-105 transition-transform">18+</span>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500 group-hover:text-primary transition-colors">Regulasi Terhimpun</span>
+                </button>
+                <button type="button"
+                        @click="regFilter = 'semua'; statusFilter = 'semua'; searchQuery = ''; $refs.daftarRegulasi?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+                        class="px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-emerald-500 hover:bg-emerald-50/60 transition-all text-center cursor-pointer group">
+                    <span class="block text-lg font-extrabold text-emerald-600 font-headline group-hover:scale-105 transition-transform">4</span>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500 group-hover:text-emerald-700 transition-colors">Instansi / Lembaga</span>
+                </button>
             </div>
         </div>
     </div>
 
     <!-- Catatan Peraturan Organisasi Terkait -->
-            <div class="mt-5 p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-300">
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px] text-amber-400 shrink-0">account_tree</span>
-                    <span>
-                        <strong>Peraturan Organisasi Terkait:</strong> Peraturan Organisasi DPP INAKI Nomor: <span class="font-mono text-white">38/DPP-INAKI/PO.7/X/2025</span> tentang Pedoman Pembentukan Pengurus Cabang Pada Instansi Pusat, Wilayah Dan Daerah.
-                    </span>
-                </div>
-                <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider shrink-0">
-                    Pedoman Cabang Aktif
-                </span>
-            </div>
+    <button type="button"
+            @click="regFilter = 'inaki'; statusFilter = 'semua'; searchQuery = ''; $refs.daftarRegulasi?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+            class="w-full text-left p-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 hover:border-amber-400/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-200 transition-all cursor-pointer group shadow-sm">
+        <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-amber-400 shrink-0">account_tree</span>
+            <span>
+                <strong>Peraturan Organisasi Terkait:</strong> Peraturan Organisasi No. <span class="font-mono text-white font-semibold">38/DPP-INAKI/PO.7/X/2025</span> tentang Pedoman Pembentukan Pengurus Cabang Pada Instansi Pusat, Wilayah Dan Daerah.
+            </span>
         </div>
-    </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider shrink-0 group-hover:bg-amber-500/25 transition-colors">
+            <span>Pedoman Cabang Aktif</span>
+            <span class="material-symbols-outlined text-[13px]">arrow_downward</span>
+        </span>
+    </button>
 
     <!-- ==================== TABEL INTERAKTIF HIMPUNAN REGULASI NASIONAL ==================== -->
-    <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm p-6 sm:p-8 space-y-6">
+    <div x-ref="daftarRegulasi" id="daftar-regulasi" class="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-[140px]">
         <!-- Kontrol Filter & Pencarian -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-outline-variant/30">
             <!-- Filter Pills Instansi -->
@@ -375,10 +390,6 @@
             <span class="text-[11px] text-slate-500">
                 * Sumber dokumentasi: JDIH KemenPAN-RB, JDIH Lembaga Administrasi Negara RI, JDIH BKN, dan Sekretariat DPP INAKI.
             </span>
-            <div class="flex items-center gap-2 text-primary text-[11px] font-semibold">
-                <span class="material-symbols-outlined text-[14px]">help</span>
-                <span>Konsultasi Regulasi JFAK? Hubungi Sekretariat INAKI</span>
-            </div>
         </div>
     </div>
 </section>

@@ -1,5 +1,5 @@
 @props([
-    'name' => 'BUDI SANTOSO',
+    'name' => 'HARRY KOTTER',
     'number' => '0725000001',
     'organization' => 'KEMENTERIAN CONTOH REPUBLIK INDONESIA',
     'photoUrl' => null,

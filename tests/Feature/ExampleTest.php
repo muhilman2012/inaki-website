@@ -45,10 +45,13 @@ class ExampleTest extends TestCase
         $response->assertSee('Standardisasi Administrasi');
         $response->assertSee('Tinjauan Kartu Tanda Anggota');
         $response->assertSee('KTA Digital Resmi');
-        $response->assertSee('BUDI SANTOSO');
-        $response->assertSee('kta-dummy-photo.jpg');
+        $response->assertSee('HARRY KOTTER');
         $response->assertDontSee('HARIS FAOZAN');
         $response->assertDontSee('BENNY ISWARDI');
+        $response->assertDontSee('Sistem Autentikasi QR Terintegrasi');
+        $response->assertDontSee('SLA: 1–3 Hari Kerja');
+        $response->assertSee('Penerbitan KTA Digital');
+        $response->assertDontSee('Penerbitan KTA Digital &amp; QR', false);
         $response->assertSee('Tahapan Verifikasi');
         $response->assertSee('Portal Layanan Terpadu');
     }
@@ -73,6 +76,11 @@ class ExampleTest extends TestCase
         $response->assertStatus(200);
         $response->assertDontSee('Repositori Ilmiah & Direktori Regulasi Terakreditasi');
         $response->assertSee('Dalam Tahap Pengembangan Sistem');
+        $response->assertSee('Buku Referensi');
+        $response->assertDontSee('Haris Faozan');
+        $response->assertSee('Peraturan Organisasi No.');
+        $response->assertSee('Pedoman Kode Etik INAKI');
+        $response->assertDontSee('Konsultasi Regulasi JFAK? Hubungi Sekretariat INAKI');
         $response->assertSee(route('repository.login'));
     }
 
