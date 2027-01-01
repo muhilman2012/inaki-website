@@ -49,6 +49,30 @@ Route::get('/publikasi/baca/{slug}', [PublicationController::class, 'preview'])
     ->where('slug', '[a-z0-9\-]+')
     ->name('publikasi.baca');
 
+Route::get('/regulasi/dokumen/{slug}', function (string $slug) {
+    $files = [
+        'peraturan-organisasi-38-2025' => [
+            'path' => resource_path('files/peraturan-organisasi-inaki-38-2025.pdf'),
+            'name' => 'Peraturan-Organisasi-INAKI-No-38-2025.pdf',
+        ],
+        'pedoman-kode-etik-1-2026' => [
+            'path' => resource_path('files/pedoman-kode-etik-inaki-1-2026.pdf'),
+            'name' => 'Pedoman-Kode-Etik-dan-Kode-Perilaku-INAKI-No-1-2026.pdf',
+        ],
+    ];
+    abort_unless(isset($files[$slug]) && is_file($files[$slug]['path']), 404);
+
+    $response = response()->file($files[$slug]['path'], [
+        'Content-Type' => 'application/pdf',
+        'X-Content-Type-Options' => 'nosniff',
+        'X-Frame-Options' => 'SAMEORIGIN',
+    ]);
+    $disposition = request()->boolean('download') ? 'attachment' : 'inline';
+    $response->setContentDisposition($disposition, $files[$slug]['name']);
+
+    return $response;
+})->where('slug', '[a-z0-9\-]+')->name('regulasi.dokumen');
+
 // Tautan PDF lama tetap melewati pemeriksaan status publikasi.
 foreach ([
     'buku-prosiding-layanan-dasar-inaki-2026' => 'prosiding-layanan-dasar-2026',

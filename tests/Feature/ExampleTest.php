@@ -80,9 +80,19 @@ class ExampleTest extends TestCase
         $response->assertSee('Buku Referensi');
         $response->assertDontSee('Haris Faozan');
         $response->assertSee('Peraturan Organisasi No.');
-        $response->assertSee('Pedoman Kode Etik INAKI');
+        $response->assertSee('Pedoman INAKI No. 1 Tahun 2026');
+        $response->assertSee(route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025']));
+        $response->assertSee(route('regulasi.dokumen', ['slug' => 'pedoman-kode-etik-1-2026']));
         $response->assertDontSee('Konsultasi Regulasi JFAK? Hubungi Sekretariat INAKI');
         $response->assertSee(route('repository.login'));
+
+        $this->get(route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025']))
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'application/pdf');
+
+        $this->get(route('regulasi.dokumen', ['slug' => 'pedoman-kode-etik-1-2026', 'download' => 1]))
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'application/pdf');
     }
 
     public function test_repository_login_page_is_separated_and_displays_development_notice(): void

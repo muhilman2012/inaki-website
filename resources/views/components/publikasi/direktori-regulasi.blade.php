@@ -8,6 +8,10 @@
             regFilter: 'semua',
             searchQuery: '',
             statusFilter: 'semua',
+            activePdf: null,
+            openPdf(title, previewUrl, downloadUrl) {
+                this.activePdf = { title, previewUrl, downloadUrl };
+            },
             regulasiList: [
                 // PERMENPAN-RB
                 {
@@ -184,17 +188,21 @@
                     statusLabel: 'Berlaku Resmi',
                     kategori: 'Peraturan Organisasi',
                     catatan: 'Prosedur dan ketentuan pembentukan kepengurusan cabang kementerian/lembaga dan daerah dengan syarat minimal 30 anggota aktif.',
-                    tahun: '2025'
+                    tahun: '2025',
+                    previewUrl: '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025']) }}',
+                    downloadUrl: '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025', 'download' => 1]) }}'
                 },
                 {
                     instansi: 'INAKI',
-                    nomor: 'Pedoman Kode Etik INAKI',
-                    judul: 'Pedoman Kode Etik dan Perilaku Profesi Analis Kebijakan Ikatan Nasional Analis Kebijakan (INAKI)',
+                    nomor: 'Pedoman INAKI No. 1 Tahun 2026',
+                    judul: 'Kode Etik dan Kode Perilaku',
                     status: 'berlaku',
                     statusLabel: 'Berlaku Resmi',
                     kategori: 'Kode Etik Profesi',
-                    catatan: 'Standar nilai dasar, integritas, objektivitas, akuntabilitas, serta norma perilaku profesional bagi seluruh anggota INAKI.',
-                    tahun: '2025'
+                    catatan: 'Pedoman resmi nilai dasar, standar perilaku, perlindungan pelapor, serta penegakan kode etik dan kode perilaku Analis Kebijakan INAKI.',
+                    tahun: '2026',
+                    previewUrl: '{{ route('regulasi.dokumen', ['slug' => 'pedoman-kode-etik-1-2026']) }}',
+                    downloadUrl: '{{ route('regulasi.dokumen', ['slug' => 'pedoman-kode-etik-1-2026', 'download' => 1]) }}'
                 }
             ],
             matchesFilter(item) {
@@ -261,20 +269,29 @@
     </div>
 
     <!-- Catatan Peraturan Organisasi Terkait -->
-    <button type="button"
-            @click="regFilter = 'inaki'; statusFilter = 'semua'; searchQuery = ''; $refs.daftarRegulasi?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
-            class="w-full text-left p-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 hover:border-amber-400/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-200 transition-all cursor-pointer group shadow-sm">
-        <div class="flex items-center gap-2.5">
+    <div class="w-full p-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 hover:border-amber-400/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-200 transition-all shadow-sm">
+        <button type="button"
+                @click="openPdf('Peraturan Organisasi No. 38/DPP-INAKI/PO.7/X/2025', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025']) }}', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025', 'download' => 1]) }}')"
+                class="flex items-center gap-2.5 text-left cursor-pointer group flex-1">
             <span class="material-symbols-outlined text-[18px] text-amber-400 shrink-0">account_tree</span>
-            <span>
-                <strong>Peraturan Organisasi Terkait:</strong> Peraturan Organisasi No. <span class="font-mono text-white font-semibold">38/DPP-INAKI/PO.7/X/2025</span> tentang Pedoman Pembentukan Pengurus Cabang Pada Instansi Pusat, Wilayah Dan Daerah.
+            <span class="group-hover:text-white transition-colors">
+                <strong>Peraturan Organisasi Terkait:</strong> Peraturan Organisasi No. <span class="font-mono text-white font-semibold underline decoration-amber-400/60">38/DPP-INAKI/PO.7/X/2025</span> tentang Pedoman Pembentukan Pengurus Cabang Pada Instansi Pusat, Wilayah Dan Daerah.
             </span>
+        </button>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button"
+                    @click="openPdf('Peraturan Organisasi No. 38/DPP-INAKI/PO.7/X/2025', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025']) }}', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025', 'download' => 1]) }}')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[11px] font-bold transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[14px]">visibility</span>
+                <span>Lihat PDF</span>
+            </button>
+            <a href="{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025', 'download' => 1]) }}"
+               class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-[11px] font-bold transition-colors">
+                <span class="material-symbols-outlined text-[14px]">download</span>
+                <span>Unduh</span>
+            </a>
         </div>
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider shrink-0 group-hover:bg-amber-500/25 transition-colors">
-            <span>Pedoman Cabang Aktif</span>
-            <span class="material-symbols-outlined text-[13px]">arrow_downward</span>
-        </span>
-    </button>
+    </div>
 
     <!-- ==================== TABEL INTERAKTIF HIMPUNAN REGULASI NASIONAL ==================== -->
     <div x-ref="daftarRegulasi" id="daftar-regulasi" class="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-[140px]">
@@ -364,12 +381,29 @@
                     <h4 class="text-sm font-semibold text-primary mt-2 leading-snug font-headline" x-text="'Tentang ' + item.judul"></h4>
 
                     <!-- Catatan Yuridis & Keterangan -->
-                    <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-outline-variant/20 text-xs text-on-surface-variant">
+                    <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-outline-variant/20 text-xs text-on-surface-variant">
                         <div class="flex items-start gap-1.5 max-w-3xl leading-relaxed">
                             <span class="material-symbols-outlined text-[15px] text-slate-400 shrink-0 mt-0.5">info</span>
                             <span x-text="item.catatan"></span>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-surface-container text-slate-600 text-[10px] font-medium shrink-0 self-start sm:self-auto" x-text="item.kategori"></span>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+                            <template x-if="item.previewUrl">
+                                <button type="button"
+                                        @click="openPdf(item.nomor + ' — ' + item.judul, item.previewUrl, item.downloadUrl)"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-primary border border-blue-200 text-[11px] font-semibold transition-colors cursor-pointer shadow-sm">
+                                    <span class="material-symbols-outlined text-[14px]">visibility</span>
+                                    <span>Lihat PDF</span>
+                                </button>
+                            </template>
+                            <template x-if="item.downloadUrl">
+                                <a :href="item.downloadUrl"
+                                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-container text-white text-[11px] font-semibold transition-colors shadow-sm">
+                                    <span class="material-symbols-outlined text-[14px]">download</span>
+                                    <span>Unduh</span>
+                                </a>
+                            </template>
+                            <span class="px-2 py-0.5 rounded bg-surface-container text-slate-600 text-[10px] font-medium" x-text="item.kategori"></span>
+                        </div>
                     </div>
                 </div>
             </template>
@@ -392,4 +426,49 @@
             </span>
         </div>
     </div>
+
+    <!-- Modal Pratinjau PDF Regulasi INAKI (+ Tombol Unduh) -->
+    <template x-teleport="body">
+        <div x-show="activePdf !== null"
+             x-cloak
+             @keydown.escape.window="activePdf = null"
+             @click.self="activePdf = null"
+             class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+            <div class="relative max-w-5xl w-full bg-white rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col gap-4 max-h-[92vh]">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                    <div class="min-w-0">
+                        <h4 class="font-headline text-sm sm:text-base font-bold text-slate-900 truncate" x-text="activePdf?.title"></h4>
+                        <p class="text-[11px] text-slate-500">Dokumen resmi Ikatan Nasional Analis Kebijakan (INAKI)</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a :href="activePdf?.downloadUrl"
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-semibold transition shadow-sm">
+                            <span class="material-symbols-outlined text-[16px]">download</span>
+                            <span>Unduh PDF</span>
+                        </a>
+                        <a :href="activePdf?.previewUrl"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           title="Buka di Tab Baru"
+                           class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                            <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                        </a>
+                        <button type="button"
+                                @click="activePdf = null"
+                                aria-label="Tutup Pratinjau Dokumen"
+                                class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                            <span class="material-symbols-outlined text-[20px]">close</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-hidden rounded-xl bg-slate-100 border border-slate-200">
+                    <template x-if="activePdf">
+                        <iframe :src="activePdf.previewUrl"
+                                class="w-full h-[74vh] rounded-xl bg-white"
+                                title="Pratinjau Dokumen Regulasi PDF"></iframe>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </template>
 </section>
