@@ -268,31 +268,6 @@
         </div>
     </div>
 
-    <!-- Catatan Peraturan Organisasi Terkait -->
-    <div class="w-full p-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 hover:border-amber-400/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-200 transition-all shadow-sm">
-        <button type="button"
-                @click="openPdf('Peraturan Organisasi No. 38/DPP-INAKI/PO.7/X/2025', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025']) }}', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025', 'download' => 1]) }}')"
-                class="flex items-center gap-2.5 text-left cursor-pointer group flex-1">
-            <span class="material-symbols-outlined text-[18px] text-amber-400 shrink-0">account_tree</span>
-            <span class="group-hover:text-white transition-colors">
-                <strong>Peraturan Organisasi Terkait:</strong> Peraturan Organisasi No. <span class="font-mono text-white font-semibold underline decoration-amber-400/60">38/DPP-INAKI/PO.7/X/2025</span> tentang Pedoman Pembentukan Pengurus Cabang Pada Instansi Pusat, Wilayah Dan Daerah.
-            </span>
-        </button>
-        <div class="flex items-center gap-2 shrink-0">
-            <button type="button"
-                    @click="openPdf('Peraturan Organisasi No. 38/DPP-INAKI/PO.7/X/2025', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025']) }}', '{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025', 'download' => 1]) }}')"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[11px] font-bold transition-colors cursor-pointer">
-                <span class="material-symbols-outlined text-[14px]">visibility</span>
-                <span>Lihat PDF</span>
-            </button>
-            <a href="{{ route('regulasi.dokumen', ['slug' => 'peraturan-organisasi-38-2025', 'download' => 1]) }}"
-               class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-[11px] font-bold transition-colors">
-                <span class="material-symbols-outlined text-[14px]">download</span>
-                <span>Unduh</span>
-            </a>
-        </div>
-    </div>
-
     <!-- ==================== TABEL INTERAKTIF HIMPUNAN REGULASI NASIONAL ==================== -->
     <div x-ref="daftarRegulasi" id="daftar-regulasi" class="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm p-6 sm:p-8 space-y-6 scroll-mt-[140px]">
         <!-- Kontrol Filter & Pencarian -->
